@@ -124,9 +124,10 @@
     return sections[hash] || ({'/':'Entrada do site','/index.html':'Entrada do site','/home.html':'Página inicial','/carrinho.html':'Carrinho','/compra-bolao/index.html':'Compra de bolão','/demonstracao.html':'Demonstração'})[path] || page;
   }
   function selectionText(item) {
-    const details = [item.special === 'virada' ? 'Mega da Virada' : gameNames[item.game] || item.game];
+    const details = [item.poolId ? ('Bol\u00e3o ' + (item.name || gameNames[item.game] || item.game)) : item.special === 'virada' ? 'Mega da Virada' : gameNames[item.game] || item.game];
+    if (item.poolId && Number.isInteger(item.quantity)) details.push(item.quantity + (item.quantity === 1 ? ' cota' : ' cotas'));
     if (item.contest) details.push('Concurso ' + item.contest);
-    if (Array.isArray(item.bets) && item.bets.length) details.push(item.bets.map((bet,index) => `Aposta ${index + 1}: ${bet.map(n => String(n).padStart(2,'0')).join(', ')}`).join(' · '));
+    if (Array.isArray(item.bets) && item.bets.length) details.push(item.bets.map((bet,index) => `Aposta ${index + 1}: ${bet.map(n => typeof n === 'number' ? String(n).padStart(2,'0') : n).join(', ')}`).join(' · '));
     else if (Array.isArray(item.numbers) && item.numbers.length) details.push('Números: ' + item.numbers.map(n => String(n).padStart(2,'0')).join(', '));
     if (Array.isArray(item.trevos)) details.push('Trevos: ' + item.trevos.join(', '));
     if (Array.isArray(item.columns)) details.push(item.columns.map((column,i) => `Coluna ${i+1}: ${column.join('/')}`).join(' · '));
@@ -273,26 +274,20 @@
     const previous = node('button', 'Anterior', 'button secondary'), next = node('button', 'Próxima', 'button secondary');
     previous.type = next.type = 'button'; pagination.append(previous, next); pagination.hidden = !fullHistory;
     card.append(cardHeading, message, scroll, pagination); host.append(card);
-    const poolCard = node('section', undefined, 'card'), poolHeading = node('div', undefined, 'card-heading');
-    const poolHeadingText = node('div'); poolHeadingText.append(node('h2', 'Bolões cadastrados no site'), node('p', 'Todos os bolões salvos no catálogo, com as apostas e cotas cadastradas.'));
-    const poolCount = node('span', 'Carregando…', 'pill'); poolHeading.append(poolHeadingText, poolCount);
-    const poolScroll = node('div', undefined, 'table-scroll'); poolCard.append(poolHeading, poolScroll); host.append(poolCard);
     let loading = false, clearing = false, offset = 0, rendered = '';
     async function update() {
       if (loading || clearing || document.hidden || current !== generation || !host.isConnected) return;
       loading = true; refresh.disabled = true;
       try {
-        const [result, poolResult] = await Promise.all([request('generations', undefined, {offset}), request('pools').catch(error => ({error}))]);
+        const result = await request('generations', undefined, {offset});
         if (current !== generation || !host.isConnected) return;
-        const pools = Array.isArray(poolResult.pools) ? poolResult.pools : [];
         values[0].textContent = money(result.pixAmount); values[1].textContent = result.generatedCount;
         values[2].textContent = result.pixCount; values[3].textContent = Object.keys(window.homeProductReference.draws).length;
-        const badge = document.getElementById('sales-badge'); if (badge) badge.textContent = result.generatedCount + pools.length;
+        const badge = document.getElementById('sales-badge'); if (badge) badge.textContent = result.generatedCount;
         const rows = fullHistory ? result.events : result.events.slice(0, 6);
-        poolCount.textContent = poolResult.error ? 'Indisponível' : `${pools.length} ${pools.length === 1 ? 'bolão' : 'bolões'}`;
         message.textContent = `${result.total} registros de toda a loja. ${rows.length ? `Exibindo ${offset+1}–${offset+rows.length}. ` : ''}Atualizado às ${new Date(result.updatedAt).toLocaleTimeString('pt-BR')}.${result.importing ? ' Importando o histórico já existente…' : ''}`;
         previous.disabled = offset === 0; next.disabled = offset + result.limit >= result.total;
-        const signature = JSON.stringify({offset, rows, pools, poolError:poolResult.error?.message}); if (signature === rendered) return; rendered = signature;
+        const signature = JSON.stringify({offset, rows}); if (signature === rendered) return; rendered = signature;
         scroll.replaceChildren();
         if (!rows.length) scroll.append(node('p', 'As próximas apostas e os PIX gerados na loja aparecerão aqui automaticamente.', 'settings-body'));
         else {
@@ -312,32 +307,6 @@
             row.append(value); body.append(row);
           }
           table.append(body); scroll.append(table);
-        }
-        poolScroll.replaceChildren();
-        if (poolResult.error) poolScroll.append(node('p', poolResult.error.message, 'admin-error settings-body'));
-        else if (!pools.length) poolScroll.append(node('p', 'Os bolões cadastrados aparecerão aqui automaticamente.', 'settings-body'));
-        else {
-          const poolTable = node('table');
-          poolTable.innerHTML = '<thead><tr><th>CRIADO</th><th>MODALIDADE / CONCURSO</th><th>SORTEIO</th><th>APOSTAS DO BOLÃO</th><th>COTAS DISPONÍVEIS</th><th>VALOR DA COTA</th></tr></thead>';
-          const poolBody = node('tbody');
-          const gameNames = {virada:'Mega da Virada',mega:'Mega-Sena',facil:'Lotofácil',quina:'Quina',loteca:'Loteca',milionaria:'+Milionária',mania:'Lotomania',dupla:'Dupla Sena',timemania:'Timemania',dia:'Dia de Sorte',super:'Super Sete'};
-          for (const pool of pools) {
-            const reference = window.homeProductReference.draws[pool.game];
-            const row = node('tr'); row.append(node('td', pool.createdAt ? new Date(pool.createdAt).toLocaleString('pt-BR') : '—'));
-            const modality = node('td'); modality.append(node('strong', gameNames[pool.game] || pool.game));
-            if (reference?.contest) modality.append(node('small', `Concurso ${reference.contest} (estimado)`));
-            row.append(modality);
-            row.append(node('td', pool.date ? new Date(`${pool.date}T12:00:00`).toLocaleDateString('pt-BR') : 'A confirmar'));
-            const betsCell = node('td');
-            const bets = Array.isArray(pool.bets) ? pool.bets : [pool.numbers || []];
-            bets.forEach((bet, index) => {
-              const picks = pool.game === 'loteca' ? bet.map((pick, gameIndex) => `${gameIndex + 1}: ${pick}`).join(' · ') : bet.map(number => String(number).padStart(2,'0')).join(', ');
-              betsCell.append(node('small', `Aposta ${index + 1}: ${picks}`));
-            });
-            row.append(betsCell, node('td', pool.unlimited ? 'Sem limite' : `${pool.available} de ${pool.total}`), node('td', money(pool.price)));
-            poolBody.append(row);
-          }
-          poolTable.append(poolBody); poolScroll.append(poolTable);
         }
       } catch (error) {
         if (current !== generation || !host.isConnected) return;
