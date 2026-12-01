@@ -6,7 +6,7 @@
   .home-refresh .modalities #modalities-title strong{font-size:26px;letter-spacing:-.7px}
   .home-refresh .modalities .section-heading{margin:0 0 18px;justify-content:flex-start;text-align:left}
   .home-refresh .modalities .section-heading>div{width:100%;text-align:left}
-  .phone-products-carousel{position:relative;overflow-x:clip;margin-inline:-12px;padding:0 clamp(32px,12vw,48px)}
+  .phone-products-carousel{position:relative;overflow-x:clip;margin-inline:-12px;padding:0 max(0px,calc(50vw - 151.5px))}
   .home-refresh .game-cards{display:flex;gap:0;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px 0 12px;align-items:stretch}
   .home-refresh .game-cards::-webkit-scrollbar{display:none}
   .home-refresh .game-cards>.product-card,.home-refresh .game-cards>.product-card:nth-child(9),.home-refresh .game-cards>.product-card:last-child{flex:0 0 100%;width:100%;max-width:none;margin:0;min-height:423px;height:auto;align-self:stretch;scroll-snap-align:center;scroll-snap-stop:always;container-type:inline-size;border-radius:10px}

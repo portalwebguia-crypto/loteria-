@@ -27,5 +27,5 @@
 @media(min-width:1400px){.home-refresh .game-cards{grid-template-columns:repeat(4,minmax(0,294px))}}
 @media(max-width:650px){
   .phone-products-carousel{width:auto;margin-inline:-12px}
-  .home-refresh .game-cards>.product-card:nth-child(n){flex:0 0 100%;width:100%;margin:0}
+  .home-refresh .game-cards>.product-card:nth-child(n){flex:0 0 min(303px,100%);width:min(303px,100%);max-width:303px;height:436px;min-height:436px;margin:0}
 }
