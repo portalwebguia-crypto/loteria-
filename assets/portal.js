@@ -3,13 +3,13 @@
   const games = [
     { id: 'mega', name: 'Mega-Sena', color: '#188558', total: 60, count: 6, start: 1, description: 'Uma combinação de seis números para experimentar suas escolhas.' },
     { id: 'facil', name: 'Lotofácil', color: '#963c92', total: 25, count: 15, start: 1, description: 'Monte sua combinação escolhendo quinze números no volante.' },
-    { id: 'quina', name: 'Quina Friday', color: '#3253a1', total: 80, count: 5, start: 1, description: 'Cinco números e muitas combinações para você explorar.' },
+    { id: 'quina', name: 'Quina', color: '#3253a1', total: 80, count: 5, start: 1, description: 'Cinco números e muitas combinações para você explorar.' },
     { id: 'mania', name: 'Lotomania', color: '#c56619', total: 100, count: 50, start: 0, description: 'Explore um volante de cem números e escolha seus cinquenta.' },
     { id: 'dupla', name: 'Dupla Sena', color: '#b33c50', total: 50, count: 6, start: 1, description: 'Escolha seis números e organize uma nova combinação.' },
     { id: 'dia', name: 'Dia de Sorte', color: '#937015', total: 31, count: 7, start: 1, description: 'Combine sete números e escolha também seu mês da sorte.' },
     { id: 'milionaria', name: '+Milionária', color: '#2b327d', total: 50, count: 6, start: 1, description: 'Escolha seus números e trevos.' },
     { id: 'timemania', name: 'Timemania', color: '#00863d', total: 80, count: 10, start: 1, description: 'Escolha dez números e seu Time do Coração.' },
-    { id: 'loteca', name: 'Loteca Especial', color: '#fa1829', description: 'Marque seus palpites para as 14 partidas.' },
+    { id: 'loteca', name: 'Loteca', color: '#fa1829', description: 'Marque seus palpites para as 14 partidas.' },
     { id: 'super', name: 'Super Sete', color: '#00863d', description: 'Escolha números de 0 a 9 em cada uma das sete colunas.' }
   ];
   const months = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
@@ -19,27 +19,27 @@
   const storageKey = 'portal-demo-games-v1';
   const generatedStorageKey = 'portal-demo-generated-games-v1';
   const exampleDraws = {
-    mega: {"color":"#00a94f","header":"#00a94f","amount":"65.000.000,00","short":"65 Milhões","contest":"3090","day":"Terça-Feira","date":"24/11/2026","price":"6,00","time":"21h00"},
-    facil: {"color":"#92278f","amount":"2.000.000,00","short":"2 Milhões","contest":"3829","day":"Sexta-Feira","date":"13/11/2026","time":"21h00","price":"3,50"},
-    quina: {"color":"#32318e","amount":"11.000.000,00","short":"11 Milhões","contest":"7167","day":"Sexta-Feira","date":"13/11/2026","price":"3,00","time":"21h00"},
-    milionaria: {"color":"#2b327d","amount":"115.000.000,00","short":"115 Milhões","contest":"407","day":"Sexta-Feira","date":"13/11/2026","price":"6,00","time":"21h00"},
-    mania: {"color":"#ed7900","amount":"5.700.000,00","short":"5,7 Milhões","contest":"2999","day":"Sexta-Feira","date":"13/11/2026","price":"3,00","pool":false,"time":"21h00"},
-    timemania: {"color":"#00863d","header":"#fff200","button":"#fff200","amount":"27.500.000,00","short":"27,5 Milhões","contest":"2468","day":"Domingo","date":"15/11/2026","price":"3,50","time":"11h00"},
-    dupla: {"color":"#af2942","amount":"13.000.000,00","short":"13 Milhões","contest":"3032","day":"Sexta-Feira","date":"13/11/2026","price":"3,00","time":"21h00"},
-    loteca: {"color":"#fa1829","amount":null,"short":null,"contest":"1283","day":"Segunda-Feira","date":"16/11/2026","time":"15h45","label":"Apuração","price":"4,00","pool":false},
-    dia: {"color":"#ad9718","header":"#e8c41e","amount":"450.000,00","short":"450 Mil","contest":"1347","day":"Sexta-Feira","date":"13/11/2026","price":"2,50","time":"21h00"},
-    super: {"color":"#00863d","header":"#bddb29","button":"#85a332","amount":"350.000,00","short":"350 Mil","contest":"922","day":"Sexta-Feira","date":"13/11/2026","price":"3,00","time":"21h00"}
+    mega: {"color":"#00a94f","header":"#00a94f","amount":"88.000.000,00","short":"88 Milhões","contest":"3093","day":"Terça-Feira","date":"01/12/2026","price":"6,00","time":"21h00"},
+    facil: {"color":"#92278f","amount":"2.000.000,00","short":"2 Milhões","contest":"3843","day":"Terça-Feira","date":"01/12/2026","time":"21h00","price":"3,50"},
+    quina: {"color":"#32318e","amount":"1.300.000,00","short":"1,3 Milhão","contest":"7175","day":"Terça-Feira","date":"01/12/2026","time":"21h00","price":"3,00"},
+    milionaria: {"color":"#2b327d","amount":"120.000.000,00","short":"120 Milhões","contest":"412","day":"Quarta-Feira","date":"02/12/2026","price":"6,00"},
+    mania: {"color":"#ed7900","amount":"5.000.000,00","short":"5 Milhões","contest":"3006","day":"Quarta-Feira","date":"02/12/2026","price":"3,00","pool":false,"time":"21h00"},
+    timemania: {"color":"#00863d","header":"#fff200","button":"#fff200","amount":"32.000.000,00","short":"32 Milhões","contest":"2475","day":"Terça-Feira","date":"01/12/2026","price":"3,50","time":"21h00"},
+    dupla: {"color":"#af2942","amount":"17.000.000,00","short":"17 Milhões","contest":"3039","day":"Quarta-Feira","date":"02/12/2026","price":"3,00","time":"21h00"},
+    loteca: {"color":"#fa1829","amount":"2.500.000,00","short":"2,5 Milhões","contest":"1286","day":"Quarta-Feira","date":"02/12/2026","time":"14h00","label":"Apuração","price":"4,00","pool":false},
+    dia: {"color":"#ad9718","header":"#e8c41e","amount":"900.000,00","short":"900 Mil","contest":"1361","day":"Terça-Feira","date":"01/12/2026","price":"2,50","time":"21h00"},
+    super: {"color":"#00863d","header":"#bddb29","button":"#85a332","amount":"900.000,00","short":"900 Mil","contest":"929","day":"Quarta-Feira","date":"02/12/2026","price":"3,00","time":"21h00"}
   };
   const products = [
     ...(window.homeProductReference ? [{id:'virada',name:'Mega da Virada',route:'virada'}] : []),
-    games.find(game => game.id === 'quina'),
-    games.find(game => game.id === 'loteca'),
     games.find(game => game.id === 'mega'),
     games.find(game => game.id === 'facil'),
+    games.find(game => game.id === 'quina'),
     games.find(game => game.id === 'milionaria'),
     games.find(game => game.id === 'mania'),
     games.find(game => game.id === 'timemania'),
     games.find(game => game.id === 'dupla'),
+    games.find(game => game.id === 'loteca'),
     games.find(game => game.id === 'dia'),
     games.find(game => game.id === 'super')
   ];

@@ -1,17 +1,17 @@
 // Product values and dates supplied in the visual reference.
 window.homeProductReference = {
   draws: {
-    virada: {"color":"#00a94f","header":"#00a94f","amount":"1.000.000.000,00","short":"1 Bilh\u00e3o","contest":"3100","day":"Sexta-Feira","date":"01/01/2027","time":"11h00","close":"2026-12-31T20:00:00-03:00","price":"6,00"},
-    mega: {"color":"#00a94f","header":"#00a94f","amount":"75.000.000,00","short":"75 Milh\u00f5es","contest":"3091","day":"Quinta-Feira","date":"26/11/2026","close":"2026-11-26T20:00:00-03:00","price":"6,00","time":"21h00"},
-    facil: {"color":"#92278f","amount":"2.000.000,00","short":"2 Milh\u00f5es","contest":"3838","day":"Quarta-Feira","date":"25/11/2026","time":"21h00","close":"2026-11-25T20:00:00-03:00","price":"3,50"},
-    quina: {"color":"#1d216d","amount":"50.000.000,00","short":"50 Milh\u00f5es","contest":"7173","day":"Domingo","date":"29/11/2026","price":"2,50","time":"11h00","close":"2026-11-28T20:00:00-03:00"},
-    milionaria: {"color":"#2b327d","amount":"118.000.000,00","short":"118 Milh\u00f5es","contest":"410","day":"Quarta-Feira","date":"25/11/2026","close":"2026-11-25T20:00:00-03:00","price":"6,00","time":"21h00"},
-    mania: {"color":"#ed7900","amount":"2.800.000,00","short":"2,8 Milh\u00f5es","contest":"3003","day":"Quarta-Feira","date":"25/11/2026","close":"2026-11-25T20:00:00-03:00","price":"3,00","pool":false,"time":"21h00"},
-    timemania: {"color":"#00863d","header":"#fff200","button":"#fff200","amount":"30.500.000,00","short":"30,5 Milh\u00f5es","contest":"2473","day":"Quinta-Feira","date":"26/11/2026","close":"2026-11-26T20:00:00-03:00","price":"3,50","time":"21h00"},
-    dupla: {"color":"#af2942","amount":"15.300.000,00","short":"15,3 Milh\u00f5es","contest":"3036","day":"Quarta-Feira","date":"25/11/2026","close":"2026-11-25T20:00:00-03:00","price":"3,00","time":"21h00"},
-    loteca: {"color":"#f1162b","amount":"1.000.000,00","short":"1 Milh\u00e3o","contest":"1285","day":"S\u00e1bado","date":"28/11/2026","time":"16h00","label":"Apura\u00e7\u00e3o","close":"2026-11-28T16:00:00-03:00","price":"4,00","pool":false},
-    dia: {"color":"#ad9718","header":"#e8c41e","amount":"100.000,00","short":"100 Mil","contest":"1356","day":"Quarta-Feira","date":"25/11/2026","close":"2026-11-25T20:00:00-03:00","price":"2,50","time":"21h00"},
-    super: {"color":"#00863d","header":"#bddb29","button":"#85a332","amount":"700.000,00","short":"700 Mil","contest":"926","day":"Quarta-Feira","date":"25/11/2026","close":"2026-11-25T20:00:00-03:00","price":"3,00","time":"21h00"}
+    virada: {"color":"#00a94f","header":"#00a94f","amount":"1.000.000.000,00","short":"1 Bilhão","contest":"3100","day":"Sexta-Feira","date":"01/01/2027","time":"11h00","close":"2026-12-31T20:00:00-03:00","price":"6,00"},
+    mega: {"color":"#00a94f","header":"#00a94f","amount":"88.000.000,00","short":"88 Milhões","contest":"3093","day":"Terça-Feira","date":"01/12/2026","close":"2026-12-01T21:00:00-03:00","price":"6,00","time":"21h00"},
+    facil: {"color":"#92278f","amount":"2.000.000,00","short":"2 Milhões","contest":"3843","day":"Terça-Feira","date":"01/12/2026","time":"21h00","close":"2026-12-01T21:00:00-03:00","price":"3,50"},
+    quina: {"color":"#1d216d","amount":"1.300.000,00","short":"1,3 Milhão","contest":"7175","day":"Terça-Feira","date":"01/12/2026","price":"3,00","time":"21h00","close":"2026-12-01T21:00:00-03:00"},
+    milionaria: {"color":"#2b327d","amount":"120.000.000,00","short":"120 Milhões","contest":"412","day":"Quarta-Feira","date":"02/12/2026","close":"2026-12-02T20:00:00-03:00","price":"6,00","time":"21h00"},
+    mania: {"color":"#ed7900","amount":"5.000.000,00","short":"5 Milhões","contest":"3006","day":"Quarta-Feira","date":"02/12/2026","close":"2026-12-02T20:00:00-03:00","price":"3,00","pool":false,"time":"21h00"},
+    timemania: {"color":"#00863d","header":"#fff200","button":"#fff200","amount":"32.000.000,00","short":"32 Milhões","contest":"2475","day":"Terça-Feira","date":"01/12/2026","close":"2026-12-01T21:00:00-03:00","price":"3,50","time":"21h00"},
+    dupla: {"color":"#af2942","amount":"17.000.000,00","short":"17 Milhões","contest":"3039","day":"Quarta-Feira","date":"02/12/2026","close":"2026-12-02T20:00:00-03:00","price":"3,00","time":"21h00"},
+    loteca: {"color":"#f1162b","amount":"2.500.000,00","short":"2,5 Milhões","contest":"1286","day":"Quarta-Feira","date":"02/12/2026","time":"14h15","label":"Apuração","close":"2026-12-02T14:15:00-03:00","price":"4,00","pool":false},
+    dia: {"color":"#ad9718","header":"#e8c41e","amount":"900.000,00","short":"900 Mil","contest":"1361","day":"Terça-Feira","date":"01/12/2026","close":"2026-12-01T21:00:00-03:00","price":"2,50","time":"21h00"},
+    super: {"color":"#00863d","header":"#bddb29","button":"#85a332","amount":"900.000,00","short":"900 Mil","contest":"929","day":"Quarta-Feira","date":"02/12/2026","close":"2026-12-02T20:00:00-03:00","price":"3,00","time":"21h00"}
   },
   countdown(close) {
     const minutes = Math.ceil((Date.parse(close) - Date.now()) / 60000);

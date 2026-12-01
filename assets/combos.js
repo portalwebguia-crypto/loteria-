@@ -12,7 +12,7 @@
     {
       name: 'Fezinha do Mês', price: '392,50',
       description: 'Quer sorte o mês inteiro? Pacote de apostas teimosinhas de todas as modalidades disponíveis, exceto Timemania e Loteca.',
-      tiles: [tile('quina','Quina Friday','7173'),tile('mega','Mega-Sena','3090 a 3101'),tile('facil','Lotofácil','3837 a 3860'),tile('milionaria','+Milionária','410 a 414'),tile('mania','Lotomania','3003 a 3014'),tile('dupla','Dupla Sena','3036 a 3047'),tile('dia','Dia de Sorte','1355 a 1378'),tile('super','Super Sete','926 a 937')]
+      tiles: [tile('quina','Quina','7175'),tile('mega','Mega-Sena','3093 a 3101'),tile('facil','Lotofácil','3843 a 3860'),tile('milionaria','+Milionária','412 a 414'),tile('mania','Lotomania','3006 a 3014'),tile('dupla','Dupla Sena','3039 a 3047'),tile('dia','Dia de Sorte','1361 a 1378'),tile('super','Super Sete','929 a 937')]
     },
     {
       name: 'Sorte de Hoje', price: '21,50',
@@ -91,7 +91,7 @@
     track.innerHTML = carouselCombos().slice(activeIndex, activeIndex + visibleCount).map(combo => {
       const tiles = combo.tiles.map(item => {
         const [background, color] = colors[item.id];
-        return `<div class="combo-tile${item.name === 'Quina Friday' ? ' combo-tile-friday' : ''}" style="--tile-background:${background};--tile-color:${color}"><span class="combo-watermark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>${item.name}${item.id === 'mania' ? ' <small>+ Espelho</small>' : ''}</b><span>Concurso ${item.contest}</span></div>`;
+        return `<div class="combo-tile" style="--tile-background:${background};--tile-color:${color}"><span class="combo-watermark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>${item.name}${item.id === 'mania' ? ' <small>+ Espelho</small>' : ''}</b><span>Concurso ${item.contest}</span></div>`;
       }).join('');
       const buy=`<button class="combo-buy" type="button" data-combo-open="${combos.indexOf(combo)}" aria-label="Montar ${combo.name}">Aposte Já</button>`;
       return `<article class="combo-card${combo===combos[6]?' combo-special':''}" data-combo-index="${combos.indexOf(combo)}" aria-label="${combo.name}"><div class="combo-front"><div class="combo-mosaic" style="--combo-rows:${Math.ceil(combo.tiles.length / 2)}">${tiles}</div><div class="combo-content"><h3>${combo.name}</h3><p>${combo.description}</p><strong class="combo-price">R$ ${combo.price}</strong>${buy}</div></div>${monthlyPanel(combo)}</article>`;

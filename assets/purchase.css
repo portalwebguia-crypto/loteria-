@@ -103,3 +103,52 @@
 }
 
 .pool-stock-warning{margin:8px 0;padding:9px 12px;border:1px solid #f0c36d;border-radius:6px;background:#fff8e8;color:#8b5a00;font-size:13px;font-weight:700;text-align:center}.pool-stock-warning[hidden]{display:none!important}
+.modality-chip[data-pool-game="quina"],.modality-chip[data-pool-game="quina"].is-active:not([data-pool-game=""]){background:#faf7fb;color:#32318e;text-shadow:none}.modality-chip[data-pool-game="quina"] .modality-count{background:#32318e;color:#fff}.modality-chip[data-pool-game="loteca"],.modality-chip[data-pool-game="loteca"].is-active:not([data-pool-game=""]){background:#faf7fb;color:#ef182b;text-shadow:none;font-weight:700}.modality-chip[data-pool-game="loteca"] .modality-clover{background:#faf7fb;border:0;box-shadow:none}.modality-chip[data-pool-game="loteca"] .modality-clover svg{fill:#ef182b}.modality-chip[data-pool-game="loteca"] .modality-count{background:#ef182b;color:#fff}.pool-hero.show-friday .friday-art{display:none!important}
+
+/* Quina hero follows the supplied CAIXA bolões reference. */
+.site-banner{display:none}
+.pool-hero.show-friday{background:radial-gradient(circle at 90% 30%,#147bad22 0 2px,transparent 3px) 0 0/18px 18px,repeating-radial-gradient(ellipse at 2% -25%,transparent 0 25px,#ffffff0b 27px 30px,transparent 32px 52px),linear-gradient(110deg,#00877f 0%,#087e91 48%,#075c96 100%)}
+.pool-hero.show-friday .pool-hero-inner{min-height:445px;padding-top:34px;padding-bottom:38px}
+.pool-hero.show-friday .hero-nav{max-width:1120px;gap:24px 26px}
+.pool-hero.show-friday .hero-nav a{font-size:20px}
+.pool-hero.show-friday .pool-account{top:28px}
+.pool-hero.show-friday .hero-copy{max-width:38%;padding-top:54px}
+.pool-hero.show-friday .hero-copy h1{margin-bottom:12px;color:#ff900b;font-size:clamp(32px,2.8vw,48px);letter-spacing:-1px;white-space:nowrap}
+.pool-hero.show-friday .hero-copy p{display:none}
+.pool-hero.show-friday .friday-highlight{position:relative;z-index:1;width:34%;max-width:none;text-align:center}
+.pool-hero.show-friday .friday-title{padding:7px 10px;background:#30328e;color:#fff;font-size:30px}
+.pool-hero.show-friday .friday-title strong{font-size:44px}
+.pool-hero.show-friday .friday-highlight>p{margin:18px 0;color:#fff;font-size:26px}
+.pool-hero.show-friday .hero-clover{display:block;position:absolute;right:39%;bottom:60px;width:260px;height:auto;z-index:0;opacity:.82}
+.pool-hero.show-friday .friday-details{display:block;position:absolute;z-index:2;top:125px;right:0;bottom:auto;width:32%;max-width:none;color:#fff;font-size:25px;line-height:1.42}
+.pool-hero.show-friday .friday-details>strong{display:block;font-size:36px;line-height:1.2}
+.pool-hero.show-friday .friday-details p{margin:22px 0 0}
+.pool-hero.show-friday .friday-details b{font-family:PoolBold,Arial,sans-serif}
+@media(max-width:1100px) and (min-width:721px){.pool-hero.show-friday .pool-hero-inner{min-height:445px}.pool-hero.show-friday .hero-nav{max-width:70%;gap:16px 18px}.pool-hero.show-friday .hero-nav a{font-size:16px}.pool-hero.show-friday .hero-copy h1{font-size:32px}.pool-hero.show-friday .friday-title{font-size:24px}.pool-hero.show-friday .friday-title strong{font-size:34px}.pool-hero.show-friday .friday-highlight>p{font-size:18px}.pool-hero.show-friday .friday-details{top:145px;font-size:18px}.pool-hero.show-friday .friday-details>strong{font-size:25px}.pool-hero.show-friday .hero-clover{right:37%;width:190px}}
+@media(max-width:720px){.pool-hero.show-friday .pool-hero-inner{min-height:0;padding-top:22px;padding-bottom:32px}.pool-hero.show-friday .hero-nav{max-width:100%;gap:12px 16px}.pool-hero.show-friday .hero-nav a{font-size:14px}.pool-hero.show-friday .pool-account{top:auto}.pool-hero.show-friday .hero-copy{max-width:100%;padding-top:32px}.pool-hero.show-friday .hero-copy h1{font-size:31px;white-space:normal}.pool-hero.show-friday .friday-highlight{width:100%;text-align:left}.pool-hero.show-friday .friday-title{text-align:center;font-size:22px}.pool-hero.show-friday .friday-title strong{font-size:30px}.pool-hero.show-friday .friday-highlight>p{font-size:16px}.pool-hero.show-friday .friday-details{position:relative;top:auto;right:auto;width:100%;margin-top:22px;font-size:17px}.pool-hero.show-friday .friday-details>strong{font-size:22px}.pool-hero.show-friday .friday-details p{margin-top:12px}.pool-hero.show-friday .hero-clover{width:130px;right:0;bottom:16px;opacity:.25}}
+
+/* Loteca uses the same featured layout, with its red modality color. */
+.pool-hero.show-loteca{background:radial-gradient(circle at 90% 30%,#147bad22 0 2px,transparent 3px) 0 0/18px 18px,repeating-radial-gradient(ellipse at 2% -25%,transparent 0 25px,#ffffff0b 27px 30px,transparent 32px 52px),linear-gradient(110deg,#00877f 0%,#087e91 48%,#075c96 100%)}
+.pool-hero.show-loteca .pool-hero-inner{min-height:445px;padding-top:34px;padding-bottom:38px}
+.pool-hero.show-loteca .hero-nav{max-width:1120px;gap:24px 26px}
+.pool-hero.show-loteca .hero-nav a{font-size:20px}
+.pool-hero.show-loteca .pool-account{top:28px}
+.pool-hero.show-loteca .hero-copy{max-width:38%;padding-top:54px}
+.pool-hero.show-loteca .hero-copy h1{margin-bottom:12px;color:#ff900b;font-size:clamp(32px,2.8vw,48px);letter-spacing:-1px;white-space:nowrap}
+.pool-hero.show-loteca .hero-copy p{display:none}
+.pool-hero.show-loteca .loteca-highlight{position:relative;z-index:1;width:34%;max-width:none;text-align:center}
+.pool-hero.show-loteca .loteca-hero-title{padding:7px 10px;background:#ed1428;color:#fff;font-size:30px}
+.pool-hero.show-loteca .loteca-hero-title strong{font-size:44px}
+.pool-hero.show-loteca .loteca-highlight>p{margin:18px 0;color:#fff;font-size:26px;text-shadow:none}
+.pool-hero.show-loteca .hero-clover{display:block;position:absolute;right:39%;bottom:60px;width:260px;height:auto;z-index:0;opacity:.82}
+.pool-hero.show-loteca .loteca-details{display:block;position:absolute;z-index:2;top:125px;right:0;bottom:auto;width:32%;max-width:none;color:#fff;font-size:25px;line-height:1.42;text-shadow:none}
+.pool-hero.show-loteca .loteca-details>strong{display:block;font-size:36px;line-height:1.2}
+.pool-hero.show-loteca .loteca-details p{margin:22px 0 0}
+.pool-hero.show-loteca .loteca-details b{font-family:PoolBold,Arial,sans-serif}
+@media(max-width:1100px) and (min-width:721px){.pool-hero.show-loteca .pool-hero-inner{min-height:445px}.pool-hero.show-loteca .hero-nav{max-width:70%;gap:16px 18px}.pool-hero.show-loteca .hero-nav a{font-size:16px}.pool-hero.show-loteca .hero-copy h1{font-size:32px}.pool-hero.show-loteca .loteca-hero-title{font-size:24px}.pool-hero.show-loteca .loteca-hero-title strong{font-size:34px}.pool-hero.show-loteca .loteca-highlight>p{font-size:18px}.pool-hero.show-loteca .loteca-details{top:145px;font-size:18px}.pool-hero.show-loteca .loteca-details>strong{font-size:25px}.pool-hero.show-loteca .hero-clover{right:37%;width:190px}}
+@media(max-width:720px){.pool-hero.show-loteca .pool-hero-inner{min-height:0;padding-top:22px;padding-bottom:32px}.pool-hero.show-loteca .hero-nav{max-width:100%;gap:12px 16px}.pool-hero.show-loteca .hero-nav a{font-size:14px}.pool-hero.show-loteca .pool-account{top:auto}.pool-hero.show-loteca .hero-copy{max-width:100%;padding-top:32px}.pool-hero.show-loteca .hero-copy h1{font-size:31px;white-space:normal}.pool-hero.show-loteca .loteca-highlight{width:100%;text-align:left}.pool-hero.show-loteca .loteca-hero-title{text-align:center;font-size:22px}.pool-hero.show-loteca .loteca-hero-title strong{font-size:30px}.pool-hero.show-loteca .loteca-highlight>p{font-size:16px}.pool-hero.show-loteca .loteca-details{position:relative;top:auto;right:auto;width:100%;margin-top:22px;font-size:17px}.pool-hero.show-loteca .loteca-details>strong{font-size:22px}.pool-hero.show-loteca .loteca-details p{margin-top:12px}.pool-hero.show-loteca .hero-clover{width:130px;right:0;bottom:16px;opacity:.25}}
+.pool-hero.show-loteca .loteca-hero-title{height:76px;padding:0 16px 0 90px;display:flex;align-items:center;justify-content:flex-start;background:#111 url('loteca-stadium.png') center 68%/cover no-repeat;color:#fff;font:700 30px/1 PoolBold,Arial,sans-serif;text-align:left;text-transform:lowercase}
+.pool-hero.show-loteca .loteca-hero-title::before{top:0;left:0;width:108px;height:100%;background:#d20d1d;clip-path:polygon(0 0,100% 0,60% 100%,0 100%)}
+.pool-hero.show-loteca .loteca-hero-title::after{left:16px;top:20px;width:38px;height:38px}
+.pool-hero.show-loteca .loteca-prize{display:block;margin:8px 0 0;color:#fff;font:700 42px/1.12 PoolBold,Arial,sans-serif}
+@media(max-width:720px){.pool-hero.show-loteca .loteca-hero-title{height:64px;padding-left:78px;font-size:25px}.pool-hero.show-loteca .loteca-hero-title::before{width:94px}.pool-hero.show-loteca .loteca-hero-title::after{left:13px;top:17px;width:32px;height:32px}.pool-hero.show-loteca .loteca-prize{font-size:32px}}
