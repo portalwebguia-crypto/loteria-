@@ -26,6 +26,6 @@
 @media(min-width:1050px){.home-refresh .game-cards{grid-template-columns:repeat(3,minmax(0,294px))}}
 @media(min-width:1400px){.home-refresh .game-cards{grid-template-columns:repeat(4,minmax(0,294px))}}
 @media(max-width:650px){
-  .phone-products-carousel{width:min(100%,350px);margin-inline:auto}
-  .home-refresh .game-cards>.product-card:nth-child(n){flex:0 0 calc(100% - 14px);width:calc(100% - 14px)}
+  .phone-products-carousel{width:auto;margin-inline:-12px}
+  .home-refresh .game-cards>.product-card:nth-child(n){flex:0 0 100%;width:100%;margin:0}
 }
