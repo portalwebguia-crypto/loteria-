@@ -21,11 +21,6 @@
   };
   const previous = arrow('prev', 'Produto anterior');
   const next = arrow('next', 'Próximo produto');
-  const position = document.createElement('p');
-  position.className = 'phone-product-position';
-  position.setAttribute('role', 'status');
-  position.setAttribute('aria-live', 'polite');
-  carousel.append(position);
   let wasVisible=false;
   let savedScrollLeft=0;
   function sync() {
@@ -44,7 +39,6 @@
       const current = cards[active]?.getBoundingClientRect();
       if (current && Math.abs(rect.left + rect.width/2 - center) < Math.abs(current.left + current.width/2 - center)) active = index;
     });
-    position.textContent = cards.length ? `Produto ${active + 1} de ${cards.length}` : 'Nenhum produto encontrado';
     cards.forEach((card,index) => {
       card.inert = media.matches && index !== active;
     });
