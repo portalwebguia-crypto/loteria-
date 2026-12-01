@@ -6,10 +6,10 @@
   .home-refresh .modalities #modalities-title strong{font-size:26px;letter-spacing:-.7px}
   .home-refresh .modalities .section-heading{margin:0 0 18px;justify-content:flex-start;text-align:left}
   .home-refresh .modalities .section-heading>div{width:100%;text-align:left}
-  .phone-products-carousel{position:relative;overflow-x:clip;margin-inline:-12px;padding:0 max(0px,calc(50vw - 151.5px))}
-  .home-refresh .game-cards{display:flex;gap:0;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px 0 12px;align-items:stretch}
+  .phone-products-carousel{position:relative;width:min(303px,calc(100vw - 32px));margin-inline:auto;padding:0;overflow:visible}
+  .home-refresh .game-cards{display:flex;box-sizing:border-box;width:100%;gap:0;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px 0 14px;align-items:stretch}
   .home-refresh .game-cards::-webkit-scrollbar{display:none}
-  .home-refresh .game-cards>.product-card,.home-refresh .game-cards>.product-card:nth-child(9),.home-refresh .game-cards>.product-card:last-child{flex:0 0 100%;width:100%;max-width:none;margin:0;min-height:423px;height:auto;align-self:stretch;scroll-snap-align:center;scroll-snap-stop:always;container-type:inline-size;border-radius:10px}
+  .home-refresh .game-cards>.product-card,.home-refresh .game-cards>.product-card:nth-child(9),.home-refresh .game-cards>.product-card:last-child{box-sizing:border-box;flex:0 0 100%;width:100%;max-width:none;margin:0;min-height:434px;height:434px;align-self:stretch;scroll-snap-align:center;scroll-snap-stop:always;container-type:inline-size;border:0;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 2px 12px #0006}
   .home-refresh .game-cards>.product-card:nth-child(n) .product-header{height:56px;min-height:56px;padding:0 8px 0 22cqw;gap:0;background:var(--product-header);color:#fff}
   .home-refresh .game-cards>.product-card:nth-child(n) .product-header::before{display:block;width:80px;background:#00000012;clip-path:polygon(0 0,100% 0,44% 100%,0 100%)}
   .home-refresh .game-cards>.product-card:nth-child(n) .product-header h3{font-family:var(--font-display);font-size:6.7cqw;font-weight:900;line-height:1;letter-spacing:-.025em;white-space:nowrap}
@@ -32,7 +32,7 @@
   .home-refresh .game-cards .product-card .product-play>span{font-size:7cqw;line-height:1.1}
   .phone-product-arrow{display:grid;place-items:center;position:absolute;top:50%;transform:translateY(-50%);width:24px;height:44px;border:0;padding:0;background:transparent;color:#ff8a00}
   .phone-product-arrow svg{width:24px;height:34px}
-  .phone-product-prev{left:8px}.phone-product-next{right:8px}
+  .phone-product-prev{left:-30px}.phone-product-next{right:-30px}
   .phone-product-arrow:disabled{color:#ffddb0}
   .home-refresh .combos-section{width:100%;padding:12px 12px 42px}
   .home-refresh #combos-title{font-size:30px;letter-spacing:-1px}
