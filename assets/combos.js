@@ -112,6 +112,17 @@
   }
   previous.addEventListener('click', () => change(-1));
   next.addEventListener('click', () => change(1));
+  let comboTouchStart=null;
+  track.addEventListener('touchstart',event=>{
+    const touch=event.changedTouches[0];
+    comboTouchStart={x:touch.clientX,y:touch.clientY,insideOptions:Boolean(event.target.closest('.combo-options'))};
+  },{passive:true});
+  track.addEventListener('touchend',event=>{
+    if(!comboTouchStart||comboTouchStart.insideOptions){comboTouchStart=null;return;}
+    const touch=event.changedTouches[0],dx=touch.clientX-comboTouchStart.x,dy=touch.clientY-comboTouchStart.y;
+    if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.25)change(dx<0?1:-1);
+    comboTouchStart=null;
+  },{passive:true});
   track.addEventListener('click',event=>{
     const button=event.target.closest('button');if(!button)return;
     const card=button.closest('.combo-card'),panel=card?.querySelector('.combo-options');
