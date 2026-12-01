@@ -12,7 +12,7 @@
   const config={label:'Painel do site — demonstração',provider:'sandbox-local',method:'pix',result:'approved'};
   try{const saved=JSON.parse(localStorage.getItem(configKey));if(saved){if(['Painel do site — demonstração','Ambiente de treinamento'].includes(saved.label))config.label=saved.label;if(['sandbox-local','sandbox-exemplo'].includes(saved.provider))config.provider=saved.provider;if(['pix','card','both'].includes(saved.method))config.method=saved.method;if(['approved','pending','declined'].includes(saved.result))config.result=saved.result;}}catch(_){}
   let section='visao',timer;
-  const names={online:'Visitantes online',visao:'Visão geral',vendas:'Apostas e PIX gerados',pedidos:'Pedidos e clientes',produtos:'Modalidades do site',pix:'PIX direto',boloes:'Bolões',gateway:'Gateway de demonstração'};
+  const names={online:'Visitantes online',visao:'Visão geral',vendas:'Apostas, bolões e PIX gerados',pedidos:'Pedidos e clientes',produtos:'Modalidades do site',pix:'PIX direto',boloes:'Bolões',gateway:'Gateway de demonstração'};
   function toast(message){$('panel-toast').textContent=message;$('panel-toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>{$('panel-toast').hidden=true;},4000);}
   function saveConfig(){try{localStorage.setItem(configKey,JSON.stringify(config));toast('Opções de demonstração salvas neste navegador.');}catch(_){toast('Armazenamento indisponível; opções mantidas nesta sessão.');}}
   const heading=(title,description,action='')=>`<div class="section-heading"><div><h2>${title}</h2><p>${description}</p></div>${action}</div>`;
