@@ -1,0 +1,56 @@
+/* Shared top strip for the public pages. */
+.home-refresh .site-header,
+.site-banner,
+.welcome-page .topbar{position:relative;width:100%;height:88px;min-height:88px;margin:0;padding:0;border:0;background:#005da8;color:#fff}
+.home-refresh .site-header .header-inner,
+.site-banner-inner,
+.welcome-page .topbar-inner{position:relative;width:88%;max-width:1670px;height:88px;min-height:88px;margin:0 auto;padding:0;display:block}
+.home-refresh .site-header .header-official,
+.site-banner-inner .caixa-site-link,
+.welcome-page .official-link{display:none!important}
+.home-refresh .site-header .campaign-logo,
+.cart-document .site-header .campaign-logo.store-brand,
+.site-banner-inner .site-brand,
+.welcome-page .portal-symbol{position:absolute;left:49%;right:auto;top:0;bottom:auto;display:flex;align-items:center;justify-content:center;width:121px;height:88px;transform:translateX(-50%);isolation:isolate}
+.home-refresh .site-header .campaign-logo::before,
+.cart-document .site-header .campaign-logo.store-brand::before,
+.site-banner-inner .site-brand::before,
+.welcome-page .portal-symbol::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:170px;transform:translateX(-50%);background:linear-gradient(115deg,transparent 0%,rgba(10,113,176,.14) 18%,rgba(20,144,181,.38) 45%,rgba(8,103,171,.2) 75%,transparent 100%);pointer-events:none}
+.home-refresh .site-header .campaign-logo img,
+.site-banner-inner .site-brand img,
+.welcome-page .portal-symbol img{position:relative;z-index:1;display:block;width:60px;height:60px;max-width:none;object-fit:contain}
+.home-refresh .site-header .header-version,
+.cart-document .site-header .header-version,
+.site-banner-inner .site-version,
+.welcome-page .topbar::after{position:absolute;top:8px;right:20px;color:#6690ad;font:400 16px/1.3 HeaderCaixa,Arial,sans-serif;letter-spacing:0}
+.welcome-page .topbar::after{content:"2.99.10.25"}
+.site-banner{display:block}
+.site-banner-inner{font-size:16px}
+.cart-document .site-header{background:#005da8}
+.cart-document .site-header .header-inner{width:88%;max-width:1670px;height:88px;min-height:88px;margin:0 auto;padding:0;display:block}
+.cart-document .site-header .header-official{display:none!important}
+.cart-document .site-header .campaign-logo.store-brand img{width:60px;height:60px}
+.cart-document .site-header .header-version{top:8px;right:20px;color:#6690ad;font-size:16px}
+@media(max-width:650px){
+  .home-refresh .site-header,
+  .site-banner,
+  .welcome-page .topbar{height:17.06vw;min-height:64px}
+  .home-refresh .site-header .header-inner,
+  .site-banner-inner,
+  .welcome-page .topbar-inner{width:100%;max-width:none;height:17.06vw;min-height:64px;padding:0}
+  .home-refresh .site-header .campaign-logo,
+  .cart-document .site-header .campaign-logo.store-brand,
+  .site-banner-inner .site-brand,
+  .welcome-page .portal-symbol{left:50%;right:auto;width:23.36vw;height:17.06vw;min-height:64px}
+  .home-refresh .site-header .campaign-logo img,
+  .cart-document .site-header .campaign-logo.store-brand img,
+  .site-banner-inner .site-brand img,
+  .welcome-page .portal-symbol img{width:16vw;height:16vw}
+  .home-refresh .site-header .header-version,
+  .cart-document .site-header .header-version,
+  .site-banner-inner .site-version,
+  .welcome-page .topbar::after{top:2.2vw;right:1.2vw;font-size:3.1vw;line-height:1.3}
+  .cart-document .site-header .header-inner{width:100%;height:17.06vw;min-height:64px}
+  .cart-document .site-header .campaign-logo.store-brand img{width:16vw;height:16vw}
+  .cart-document .site-header .header-version{top:2.2vw;right:1.2vw;font-size:3.1vw}
+}
