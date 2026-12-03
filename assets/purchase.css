@@ -74,13 +74,13 @@
 
 /* CAIXA-style top strip on the bolões page. */
 .site-banner{width:100%;background:#0563a8}
-.site-banner-inner{position:relative;width:88%;max-width:1670px;height:60px;min-height:60px;margin:0 auto;padding:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:16px;font-size:20px}
+.site-banner-inner{position:relative;width:88%;max-width:1670px;height:90px;min-height:90px;margin:0 auto;padding:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:16px;font-size:20px}
 .site-banner-inner .caixa-site-link{position:relative;z-index:1;color:#fff;font:400 20px PoolBook,Arial,sans-serif;text-decoration:none}
 .site-banner-inner .caixa-site-link:hover{text-decoration:underline}
-.site-banner-inner .site-brand{position:absolute;top:0;left:50%;right:auto;width:100px;height:60px;transform:translateX(-50%)}
-.site-banner-inner .site-brand img{display:block;width:100px;height:60px;object-fit:contain}
-.site-banner-inner .site-version{color:#79a6c8;font:400 16px PoolBook,Arial,sans-serif}
-@media(max-width:720px){.site-banner-inner{width:calc(100% - 24px);height:60px;min-height:60px;padding:0;align-items:center;flex-direction:row}.site-banner-inner .caixa-site-link{font-size:13px}.site-banner-inner .site-brand{top:0;left:50%;right:auto;width:76px;height:60px;transform:translateX(-50%)}.site-banner-inner .site-brand img{width:100px;height:60px;max-width:none;position:relative;left:50%;transform:translateX(-50%)}.site-banner-inner .site-version{font-size:10px}}
+.site-banner-inner .site-brand{position:absolute;top:0;left:50%;right:auto;width:100px;height:90px;transform:translateX(-50%)}
+.site-banner-inner .site-brand img{display:block;width:100px;height:90px;object-fit:contain}
+.site-banner-inner .site-version{align-self:flex-start;margin-top:10px;color:#79a6c8;font:400 16px PoolBook,Arial,sans-serif}
+@media(max-width:720px){.site-banner-inner{width:calc(100% - 24px);height:78px;min-height:78px;padding:0;align-items:center;flex-direction:row}.site-banner-inner .caixa-site-link{max-width:100px;font-size:13px;line-height:1.2}.site-banner-inner .site-brand{top:0;left:50%;right:auto;width:76px;height:78px;transform:translateX(-50%)}.site-banner-inner .site-brand img{width:100px;height:78px;max-width:none;position:relative;left:50%;transform:translateX(-50%)}.site-banner-inner .site-version{margin-top:7px;font-size:11px}}
 
 /* Compact modality carousel for phones. */
 @media(max-width:720px){
@@ -106,7 +106,7 @@
 .modality-chip[data-pool-game="quina"],.modality-chip[data-pool-game="quina"].is-active:not([data-pool-game=""]){background:#faf7fb;color:#32318e;text-shadow:none}.modality-chip[data-pool-game="quina"] .modality-count{background:#32318e;color:#fff}.modality-chip[data-pool-game="loteca"],.modality-chip[data-pool-game="loteca"].is-active:not([data-pool-game=""]){background:#faf7fb;color:#ef182b;text-shadow:none;font-weight:700}.modality-chip[data-pool-game="loteca"] .modality-clover{background:#faf7fb;border:0;box-shadow:none}.modality-chip[data-pool-game="loteca"] .modality-clover svg{fill:#ef182b}.modality-chip[data-pool-game="loteca"] .modality-count{background:#ef182b;color:#fff}.pool-hero.show-friday .friday-art{display:none!important}
 
 /* Quina hero follows the supplied CAIXA bolões reference. */
-.site-banner{display:none}
+.site-banner{display:block}
 .pool-hero.show-friday{background:radial-gradient(circle at 90% 30%,#147bad22 0 2px,transparent 3px) 0 0/18px 18px,repeating-radial-gradient(ellipse at 2% -25%,transparent 0 25px,#ffffff0b 27px 30px,transparent 32px 52px),linear-gradient(110deg,#00877f 0%,#087e91 48%,#075c96 100%)}
 .pool-hero.show-friday .pool-hero-inner{min-height:445px;padding-top:34px;padding-bottom:38px}
 .pool-hero.show-friday .hero-nav{max-width:1120px;gap:24px 26px}
