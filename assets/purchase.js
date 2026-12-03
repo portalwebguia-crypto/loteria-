@@ -21,18 +21,18 @@
   let prizes = {};
   const referencePrizes = {
     virada:{amount:1000000000,label:'R$ 1 Bilhão',contest:3100,date:'2027-01-01'},
-    mega:{amount:88000000,label:'R$ 88 Milhões',contest:3093,date:'2026-12-01'},
-    facil:{amount:2000000,label:'R$ 2 Milhões',contest:3843,date:'2026-12-01'},
-    quina:{amount:1300000,label:'R$ 1,3 Milhão',contest:7175,date:'2026-12-01'},
-    loteca:{amount:2500000,label:'R$ 2,5 Milhões',contest:1286,date:'2026-12-02'},
-    milionaria:{amount:120000000,label:'R$ 120 Milhões',contest:412,date:'2026-12-02'},
-    timemania:{amount:32000000,label:'R$ 32 Milhões',contest:2475,date:'2026-12-01'},
-    dupla:{amount:17000000,label:'R$ 17 Milhões',contest:3039,date:'2026-12-02'},
-    dia:{amount:900000,label:'R$ 900 Mil',contest:1361,date:'2026-12-01'},
-    super:{amount:900000,label:'R$ 900 Mil',contest:929,date:'2026-12-02'},
-    mania:{amount:5000000,label:'R$ 5 Milhões',contest:3006,date:'2026-12-02'}
+    mega:{amount:96000000,label:'R$ 96 Milhões',contest:3093,date:'2026-12-03'},
+    facil:{amount:2000000,label:'R$ 2 Milhões',contest:3844,date:'2026-12-03'},
+    quina:{amount:2500000,label:'R$ 2,5 Milhões',contest:7182,date:'2026-12-03'},
+    loteca:{amount:600000,label:'R$ 600 Mil',contest:1286,date:'2026-12-07'},
+    milionaria:{amount:121000000,label:'R$ 121 Milhões',contest:413,date:'2026-12-04'},
+    timemania:{amount:32500000,label:'R$ 32,5 Milhões',contest:2476,date:'2026-12-03'},
+    dupla:{amount:17700000,label:'R$ 17,7 Milhões',contest:3040,date:'2026-12-04'},
+    dia:{amount:1400000,label:'R$ 1,4 Milhão',contest:1362,date:'2026-12-03'},
+    super:{amount:1000000,label:'R$ 1 Milhão',contest:930,date:'2026-12-04'},
+    mania:{amount:500000,label:'R$ 500 Mil',contest:3007,date:'2026-12-04'}
   };
-  const drawTimes = {virada:'11h00',mega:'21h00',facil:'21h00',quina:'21h00',loteca:'14h15',milionaria:'21h00',timemania:'21h00',dupla:'21h00',dia:'21h00',super:'21h00'};
+  const drawTimes = {virada:'11h00',mega:'21h00',facil:'21h00',quina:'21h00',loteca:'18h00',milionaria:'21h00',timemania:'21h00',dupla:'21h00',dia:'21h00',super:'21h00'};
   let loadError = false;
   try {
     const cart = JSON.parse(localStorage.getItem('portal-demo-games-v1') || '[]');
@@ -135,7 +135,7 @@
     document.querySelector('.friday-details p:nth-of-type(1)').innerHTML = `Sorteio ${new Intl.DateTimeFormat('pt-BR',{weekday:'long',timeZone:'UTC'}).format(new Date(`${fridayPrize.date}T12:00:00Z`))}<br><b>${fridayPrize.date.split('-').reverse().join('/')} às ${drawTimes.quina}</b>`;
     const fridayPrices = pools.filter(pool => pool.game === 'quina' && (pool.unlimited || pool.available > 0) && Number.isInteger(pool.price) && pool.price > 0).map(pool => pool.price);
     document.getElementById('friday-price').textContent = fridayPrices.length ? 'Cotas a partir de ' + new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Math.min(...fridayPrices)/100) : 'Consulte as cotas dos bolões';
-    const quinaClose = Date.parse('2026-12-01T21:00:00-03:00');
+    const quinaClose = Date.parse('2026-12-03T20:00:00-03:00');
     const quinaRemaining = quinaClose - Date.now();
     const quinaCountdown = document.querySelector('.friday-details p:nth-of-type(2)');
     if (quinaRemaining > 0) {
@@ -149,7 +149,7 @@
     document.querySelector('.loteca-details p:nth-of-type(1)').innerHTML = `Apuração ${new Intl.DateTimeFormat('pt-BR',{weekday:'long',timeZone:'UTC'}).format(new Date(`${lotecaPrize.date}T12:00:00Z`))}<br><b>${lotecaPrize.date.split('-').reverse().join('/')} às ${drawTimes.loteca}</b>`;
     const lotecaPrices = pools.filter(pool => pool.game === 'loteca' && (pool.unlimited || pool.available > 0) && Number.isInteger(pool.price) && pool.price > 0).map(pool => pool.price);
     document.getElementById('loteca-price').textContent = lotecaPrices.length ? 'Cotas a partir de ' + new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Math.min(...lotecaPrices)/100) : 'Consulte as cotas dos bolões';
-    const lotecaClose = Date.parse('2026-12-02T14:15:00-03:00');
+    const lotecaClose = Date.parse('2026-12-05T15:00:00-03:00');
     const lotecaRemaining = lotecaClose - Date.now();
     const lotecaCountdown = document.querySelector('.loteca-details p:nth-of-type(2)');
     if (lotecaRemaining > 0) {
