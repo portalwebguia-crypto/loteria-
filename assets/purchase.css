@@ -76,7 +76,7 @@
 .site-banner{width:100%;background:#0563a8}
 .site-banner-inner{position:relative;width:88%;max-width:1670px;height:90px;min-height:90px;margin:0 auto;padding:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:16px;font-size:20px}
 .site-banner-inner .caixa-site-link{position:relative;z-index:1;color:#fff;font:400 20px PoolBook,Arial,sans-serif;text-decoration:none}
-.site-banner-inner .caixa-site-link:hover{text-decoration:underline}
+.site-banner-inner a.caixa-site-link:hover{text-decoration:underline}
 .site-banner-inner .site-brand{position:absolute;top:0;left:50%;right:auto;width:100px;height:90px;transform:translateX(-50%)}
 .site-banner-inner .site-brand img{display:block;width:100px;height:90px;object-fit:contain}
 .site-banner-inner .site-version{align-self:flex-start;margin-top:10px;color:#79a6c8;font:400 16px PoolBook,Arial,sans-serif}
