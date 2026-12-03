@@ -33,6 +33,13 @@
     mania:{amount:500000,label:'R$ 500 Mil',contest:3007,date:'2026-12-04'}
   };
   const drawTimes = {virada:'11h00',mega:'21h00',facil:'21h00',quina:'21h00',loteca:'18h00',milionaria:'21h00',timemania:'21h00',dupla:'21h00',dia:'21h00',super:'21h00'};
+  function shortPrize(amount) {
+    const number = new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1});
+    if (amount >= 1000000000) return `(R$ ${number.format(amount / 1000000000)} ${amount === 1000000000 ? 'Bilhão' : 'Bilhões'})`;
+    if (amount >= 1000000) return `(R$ ${number.format(amount / 1000000)} ${amount === 1000000 ? 'Milhão' : 'Milhões'})`;
+    if (amount >= 1000) return `(R$ ${number.format(amount / 1000)} Mil)`;
+    return '';
+  }
   let loadError = false;
   try {
     const cart = JSON.parse(localStorage.getItem('portal-demo-games-v1') || '[]');
@@ -197,6 +204,7 @@
       const body = document.createElement('div'); body.className = 'pool-content';
       const prize = referencePrizes[pool.game] || prizes[pool.game];
       const prizeValue = document.createElement('p'); prizeValue.className = 'pool-prize'; prizeValue.textContent = prize?.amount ? new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(prize.amount) : 'Prêmio em consulta';
+      const prizeShort = document.createElement('p'); prizeShort.className = 'pool-prize-short'; prizeShort.textContent = prize?.amount ? shortPrize(prize.amount) : '';
       const prizeCaption = document.createElement('p'); prizeCaption.className = 'pool-prize-caption'; prizeCaption.textContent = prize?.contest ? 'Prêmio estimado do concurso ' + prize.contest : 'Estimativa indisponível no momento';
       const date = document.createElement('p');
       const drawDate = prize?.date || pool.date;
@@ -259,7 +267,7 @@
       const closeDialog = document.createElement('button'); closeDialog.type = 'button'; closeDialog.className = 'pool-detail-close'; closeDialog.textContent = '×'; closeDialog.setAttribute('aria-label', 'Fechar detalhes');
       detailHeader.append(icon.cloneNode(true), detailTitle, closeDialog);
       const detailContent = document.createElement('div'); detailContent.className = 'pool-detail-content';
-      detailContent.append(prizeValue.cloneNode(true));
+      detailContent.append(prizeValue.cloneNode(true), prizeShort.cloneNode(true));
       const contest = document.createElement('p'); contest.className = 'pool-detail-contest'; contest.textContent = prize?.contest ? `Concurso: ${prize.contest}` : prizeCaption.textContent;
       const sharePrice = document.createElement('p'); sharePrice.className = 'pool-detail-meta'; sharePrice.textContent = `Valor da cota: ${price.textContent}`;
       detailContent.append(contest, sharePrice, date.cloneNode(true));
@@ -270,7 +278,7 @@
       closeDialog.addEventListener('click', () => detailDialog.close());
       detailDialog.addEventListener('click', event => { if (event.target === detailDialog) detailDialog.close(); });
       detailButton.addEventListener('click', () => detailDialog.showModal());
-      body.append(prizeValue, prizeCaption);
+      body.append(prizeValue, prizeShort, prizeCaption);
       if (description.textContent) body.append(description);
       controls.append(button,notice); body.append(detailButton, shares, stockWarning, price, controls); card.append(body, detailDialog); featured.append(card);
     }
