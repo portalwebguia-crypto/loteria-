@@ -21,18 +21,39 @@
   let prizes = {};
   const referencePrizes = {
     virada:{amount:1000000000,label:'R$ 1 Bilhão',contest:3100,date:'2027-01-01'},
-    mega:{amount:130000000,label:'R$ 130 Milhões',contest:3095,date:'2026-12-06'},
-    facil:{amount:2000000,label:'R$ 2 Milhões',contest:3847,date:'2026-12-06'},
-    quina:{amount:4200000,label:'R$ 4,2 Milhões',contest:7179,date:'2026-12-06'},
-    loteca:{amount:0,label:'',contest:1288,date:'2026-12-08'},
+    mega:{amount:3500000,label:'R$ 3,5 Milhões',contest:3096,date:'2026-12-08'},
+    facil:{amount:2000000,label:'R$ 2 Milhões',contest:3849,date:'2026-12-08'},
+    quina:{amount:6300000,label:'R$ 6,3 Milhões',contest:7181,date:'2026-12-08'},
+    loteca:{amount:1000000,label:'R$ 1 Milhão',contest:1287,date:'2026-12-12'},
     milionaria:{amount:123000000,label:'R$ 123 Milhões',contest:414,date:'2026-12-09'},
-    timemania:{amount:33000000,label:'R$ 33 Milhões',contest:2477,date:'2026-12-06'},
-    dupla:{amount:18300000,label:'R$ 18,3 Milhões',contest:3041,date:'2026-12-07'},
-    dia:{amount:2000000,label:'R$ 2 Milhões',contest:1365,date:'2026-12-06'},
-    super:{amount:1100000,label:'R$ 1,1 Milhão',contest:931,date:'2026-12-07'},
-    mania:{amount:1100000,label:'R$ 1,1 Milhão',contest:3008,date:'2026-12-07'}
+    timemania:{amount:33500000,label:'R$ 33,5 Milhões',contest:2478,date:'2026-12-08'},
+    dupla:{amount:19500000,label:'R$ 19,5 Milhões',contest:3042,date:'2026-12-09'},
+    dia:{amount:100000,label:'R$ 100 Mil',contest:1367,date:'2026-12-08'},
+    super:{amount:1200000,label:'R$ 1,2 Milhão',contest:932,date:'2026-12-09'},
+    mania:{amount:1800000,label:'R$ 1,8 Milhão',contest:3009,date:'2026-12-09'}
   };
   const drawTimes = {virada:'11h00',mega:'11h00',facil:'11h00',quina:'11h00',loteca:'13h00',milionaria:'21h00',timemania:'11h00',dupla:'21h00',dia:'11h00',super:'21h00'};
+  const prizeFor = game => prizes[game] || referencePrizes[game] || null;
+  function drawTime(game, date) {
+    if (game === 'virada') return '11h00';
+    if (game === 'loteca') return '14h00';
+    if (!date) return drawTimes[game] || 'consulte o horário oficial';
+    return new Date(`${date}T12:00:00Z`).getUTCDay() === 0 ? '11h00' : '21h00';
+  }
+  function closeTime(game, date) {
+    if (!date) return null;
+    if (game === 'virada') return '2026-12-31T22:00:00-03:00';
+    const weekday = new Date(`${date}T12:00:00Z`).getUTCDay();
+    const hour = game === 'loteca' ? 14 : weekday === 0 ? 10 : 20;
+    return `${date}T${String(hour).padStart(2,'0')}:00:00-03:00`;
+  }
+  function countdownText(deadline) {
+    const remaining = Date.parse(deadline) - Date.now();
+    if (!Number.isFinite(remaining) || remaining <= 0) return 'Apostas encerradas para este concurso';
+    const days = Math.floor(remaining / 86400000), hours = Math.floor((remaining % 86400000) / 3600000), minutes = Math.floor((remaining % 3600000) / 60000);
+    if (days) return `Apostas se encerram em ${days} ${days === 1 ? 'dia' : 'dias'}`;
+    return `Apostas se encerram em ${hours} ${hours === 1 ? 'hora' : 'horas'} e ${minutes} ${minutes === 1 ? 'minuto' : 'minutos'}`;
+  }
   function shortPrize(amount) {
     const number = new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1});
     if (amount >= 1000000000) return `(R$ ${number.format(amount / 1000000000)} ${amount === 1000000000 ? 'Bilhão' : 'Bilhões'})`;
@@ -123,7 +144,7 @@
     const megaPrices = pools.filter(pool => pool.game === select.value && (pool.unlimited || pool.available > 0) && Number.isInteger(pool.price) && pool.price > 0).map(pool => pool.price);
     document.getElementById('mega-pool-price').textContent = megaPrices.length ? 'Cotas a partir de ' + new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Math.min(...megaPrices)/100) : 'Consulte os bolões cadastrados';
     document.getElementById('mega-name').textContent = ({mega:'Mega-Sena',facil:'Lotofácil',milionaria:'+Milionária',timemania:'Timemania',dupla:'Dupla Sena',dia:'Dia de Sorte',super:'Super Sete'})[select.value] || 'Mega-Sena';
-    const megaPrize = referencePrizes[select.value] || prizes[select.value];
+    const megaPrize = prizeFor(select.value);
     document.getElementById('mega-prize').textContent = megaPrize ? (megaPrize.amount >= 1000000 ? `R$ ${new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2}).format(megaPrize.amount / 1000000)} ${megaPrize.amount === 1000000 ? 'Milhão' : 'Milhões'}` : megaPrize.amount >= 1000 ? `R$ ${new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2}).format(megaPrize.amount / 1000)} Mil` : new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}).format(megaPrize.amount)) : 'Prêmio indisponível';
     document.getElementById('mega-contest').textContent = megaPrize ? `Prêmio estimado do concurso ${megaPrize.contest}` : 'Estimativa indisponível no momento';
     if (select.value === 'super' && !megaPrize) {
@@ -133,40 +154,27 @@
     const drawDate = megaPrize?.date;
     const formattedDate = drawDate ? drawDate.split('-').reverse().join('/') : '';
     const drawDay = drawDate ? new Intl.DateTimeFormat('pt-BR', {weekday:'long', timeZone:'UTC'}).format(new Date(`${drawDate}T12:00:00Z`)) : '';
-    document.getElementById('mega-date').textContent = drawDate ? `${formattedDate} \u00e0s ${drawTimes[select.value] || 'consulte o hor\u00e1rio oficial'}` : 'Data indispon\u00edvel';
+    document.getElementById('mega-date').textContent = drawDate ? `${formattedDate} \u00e0s ${drawTime(select.value,drawDate)}` : 'Data indispon\u00edvel';
     const drawLabel = document.getElementById('mega-draw-label');
-    drawLabel.textContent = drawDate ? `${select.value === 'loteca' ? 'Apura\u00e7\u00e3o' : 'Sorteio'} ${drawDay.charAt(0).toUpperCase() + drawDay.slice(1)}` : 'Sorteio';
-    const fridayPrize = referencePrizes.quina;
+    drawLabel.textContent = drawDate ? `${select.value === 'loteca' ? 'Encerramento das apostas' : 'Sorteio'} ${drawDay.charAt(0).toUpperCase() + drawDay.slice(1)}` : 'Sorteio';
+    const fridayPrize = prizeFor('quina');
     document.querySelector('.friday-title strong').textContent = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(fridayPrize.amount);
     document.querySelector('.friday-highlight > p strong').textContent = fridayPrize.contest;
-    document.querySelector('.friday-details p:nth-of-type(1)').innerHTML = `Sorteio ${new Intl.DateTimeFormat('pt-BR',{weekday:'long',timeZone:'UTC'}).format(new Date(`${fridayPrize.date}T12:00:00Z`))}<br><b>${fridayPrize.date.split('-').reverse().join('/')} às ${drawTimes.quina}</b>`;
+    document.querySelector('.friday-details p:nth-of-type(1)').innerHTML = `Sorteio ${new Intl.DateTimeFormat('pt-BR',{weekday:'long',timeZone:'UTC'}).format(new Date(`${fridayPrize.date}T12:00:00Z`))}<br><b>${fridayPrize.date.split('-').reverse().join('/')} às ${drawTime('quina',fridayPrize.date)}</b>`;
     const fridayPrices = pools.filter(pool => pool.game === 'quina' && (pool.unlimited || pool.available > 0) && Number.isInteger(pool.price) && pool.price > 0).map(pool => pool.price);
     document.getElementById('friday-price').textContent = fridayPrices.length ? 'Cotas a partir de ' + new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Math.min(...fridayPrices)/100) : 'Consulte as cotas dos bolões';
-    const quinaClose = Date.parse('2026-12-06T10:00:00-03:00');
-    const quinaRemaining = quinaClose - Date.now();
     const quinaCountdown = document.querySelector('.friday-details p:nth-of-type(2)');
-    if (quinaRemaining > 0) {
-      const quinaHours = Math.floor(quinaRemaining / 3600000);
-      const quinaMinutes = Math.floor((quinaRemaining % 3600000) / 60000);
-      quinaCountdown.textContent = `Apostas se encerram em ${quinaHours} ${quinaHours === 1 ? 'hora' : 'horas'} e ${quinaMinutes} ${quinaMinutes === 1 ? 'minuto' : 'minutos'}`;
-    } else quinaCountdown.textContent = 'Apostas encerradas para este concurso';
-    const lotecaPrize = referencePrizes.loteca;
+    quinaCountdown.textContent = countdownText(closeTime('quina',fridayPrize.date));
+    const lotecaPrize = prizeFor('loteca');
     document.querySelector('.loteca-prize').hidden = !lotecaPrize.amount;
     document.querySelector('.loteca-prize').textContent = lotecaPrize.amount ? new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(lotecaPrize.amount) : '';
     document.querySelector('.loteca-highlight > p').textContent = lotecaPrize.amount ? `Prêmio estimado do concurso ${lotecaPrize.contest}` : `Próximo Concurso ${lotecaPrize.contest}`;
-    document.querySelector('.loteca-details p:nth-of-type(1)').innerHTML = `Apuração ${new Intl.DateTimeFormat('pt-BR',{weekday:'long',timeZone:'UTC'}).format(new Date(`${lotecaPrize.date}T12:00:00Z`))}<br><b>${lotecaPrize.date.split('-').reverse().join('/')} às ${drawTimes.loteca}</b>`;
+    document.querySelector('.loteca-details p:nth-of-type(1)').innerHTML = `Encerramento das apostas ${new Intl.DateTimeFormat('pt-BR',{weekday:'long',timeZone:'UTC'}).format(new Date(`${lotecaPrize.date}T12:00:00Z`))}<br><b>${lotecaPrize.date.split('-').reverse().join('/')} às ${drawTime('loteca',lotecaPrize.date)}</b>`;
     const lotecaPrices = pools.filter(pool => pool.game === 'loteca' && (pool.unlimited || pool.available > 0) && Number.isInteger(pool.price) && pool.price > 0).map(pool => pool.price);
     document.getElementById('loteca-price').textContent = lotecaPrices.length ? 'Cotas a partir de ' + new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Math.min(...lotecaPrices)/100) : 'Consulte as cotas dos bolões';
-    const lotecaClose = Date.parse('2026-12-08T12:00:00-03:00');
-    const lotecaRemaining = lotecaClose - Date.now();
     const lotecaCountdown = document.querySelector('.loteca-details p:nth-of-type(2)');
-    if (lotecaRemaining > 0) {
-      const lotecaDays = Math.floor(lotecaRemaining / 86400000);
-      const lotecaHours = Math.floor((lotecaRemaining % 86400000) / 3600000);
-      const lotecaMinutes = Math.floor((lotecaRemaining % 3600000) / 60000);
-      lotecaCountdown.textContent = lotecaDays ? `Apostas se encerram em ${lotecaDays} ${lotecaDays === 1 ? 'dia' : 'dias'}` : `Apostas se encerram em ${lotecaHours} horas e ${lotecaMinutes} minutos`;
-    } else lotecaCountdown.textContent = 'Apostas encerradas para este concurso';
-    const remaining = Math.ceil((Date.parse('2026-12-31T22:00:00-03:00') - Date.now()) / 86400000);
+    lotecaCountdown.textContent = countdownText(closeTime('loteca',lotecaPrize.date));
+    const remaining = Math.ceil((Date.parse(closeTime('virada',prizeFor('virada')?.date)) - Date.now()) / 86400000);
     document.getElementById('virada-countdown').textContent = remaining > 0 ? `Apostas oficiais encerram em aproximadamente ${remaining} ${remaining === 1 ? 'dia' : 'dias'}` : 'Prazo oficial de apostas encerrado';
     document.querySelectorAll('[data-pool-game]').forEach(button => {
       const selected = button.dataset.poolGame === select.value;
@@ -176,7 +184,7 @@
       if (footer) {
         footer.hidden = !button.dataset.poolGame;
         if (footer.hidden) return;
-        const prize = referencePrizes[button.dataset.poolGame] || prizes[button.dataset.poolGame];
+        const prize = prizeFor(button.dataset.poolGame);
         if (prize?.label) {
           footer.textContent = prize.label;
           footer.title = 'Valor de refer\u00eancia; consulte a estimativa atual.';
@@ -203,13 +211,13 @@
       const icon = document.createElement('span'); icon.className = 'pool-card-icon'; icon.setAttribute('aria-hidden', 'true'); icon.innerHTML = '<svg viewBox="0 0 467 460" aria-hidden="true"><path d="M215 233H87C1 233 1 104 87 104 87 18 215 18 215 104Z"/><path opacity=".55" d="M233 233h128c86 0 86-129 0-129 0-86-128-86-128 0Z"/><path opacity=".55" d="M215 250H87C1 250 1 379 87 379c0 86 128 86 128 0Z"/><path d="M233 250h128c86 0 86 129 0 129 0 86-128 86-128 0Z"/></svg>';
       header.append(icon, title); card.append(header);
       const body = document.createElement('div'); body.className = 'pool-content';
-      const prize = referencePrizes[pool.game] || prizes[pool.game];
+      const prize = prizeFor(pool.game);
       const prizeValue = document.createElement('p'); prizeValue.className = 'pool-prize'; prizeValue.textContent = prize?.amount ? new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(prize.amount) : 'Prêmio em consulta';
       const prizeShort = document.createElement('p'); prizeShort.className = 'pool-prize-short'; prizeShort.textContent = prize?.amount ? shortPrize(prize.amount) : '';
       const prizeCaption = document.createElement('p'); prizeCaption.className = 'pool-prize-caption'; prizeCaption.textContent = prize?.contest ? 'Prêmio estimado do concurso ' + prize.contest : 'Estimativa indisponível no momento';
       const date = document.createElement('p');
       const drawDate = prize?.date || pool.date;
-      if (drawDate) { const poolDay = new Intl.DateTimeFormat('pt-BR',{weekday:'long',timeZone:'UTC'}).format(new Date(`${drawDate}T12:00:00Z`)); const label = pool.game === 'loteca' ? 'Apura\u00e7\u00e3o' : 'Sorteio'; date.textContent = `${label} ${poolDay.charAt(0).toUpperCase() + poolDay.slice(1)}: ${drawDate.split('-').reverse().join('/')} \u00e0s ${drawTimes[pool.game] || 'consulte o hor\u00e1rio oficial'}`; } else date.textContent = 'Data do sorteio a confirmar.';
+      if (drawDate) { const poolDay = new Intl.DateTimeFormat('pt-BR',{weekday:'long',timeZone:'UTC'}).format(new Date(`${drawDate}T12:00:00Z`)); const label = pool.game === 'loteca' ? 'Encerramento das apostas' : 'Sorteio'; date.textContent = `${label} ${poolDay.charAt(0).toUpperCase() + poolDay.slice(1)}: ${drawDate.split('-').reverse().join('/')} \u00e0s ${drawTime(pool.game,drawDate)}`; } else date.textContent = 'Data do sorteio a confirmar.';
       const bets = pool.bets || [pool.numbers];
       const betDetails = document.createDocumentFragment();
       bets.forEach((bet, index) => {

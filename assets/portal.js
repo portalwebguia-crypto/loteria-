@@ -16,6 +16,7 @@
   window.portalMonths = Object.freeze([...months]);
   const byId = id => document.getElementById(id);
   const pad = number => String(number).padStart(2, '0');
+  const currentContest = (game, special = false) => Number(window.homeProductReference?.draws?.[special ? 'virada' : game]?.contest) || 0;
   const storageKey = 'portal-demo-games-v1';
   const generatedStorageKey = 'portal-demo-generated-games-v1';
   const exampleDraws = {
@@ -62,7 +63,7 @@
     if (Array.isArray(saved)) cart = saved.filter(item => {
       const game = games.find(candidate => candidate.id === item?.game);
       return game && (game.id === 'mega' ? validMega(item.numbers, item.repeats ?? 1) : game.id === 'facil' ? validFacil(item.numbers, item.repeats ?? 1) : game.id === 'super' ? window.superSeteRules.valid(item.columns,item.repeats ?? 1) : game.id === 'dia' ? validDia(item.numbers, item.repeats ?? 1, item.month) : game.id === 'loteca' ? window.lotecaRules.valid(item.picks,item.contest) : game.id === 'dupla' ? validDupla(item.numbers, item.repeats ?? 1) : game.id === 'quina' ? validQuina(item.numbers, item.repeats ?? 1) : game.id === 'timemania' ? validTimemania(item.numbers, item.repeats ?? 1, item.team) : game.id === 'mania' ? validMania(item.numbers, item.repeats ?? 1) : game.id === 'milionaria' ? validMilionaria(item.numbers,item.trevos,item.repeats ?? 1) : Array.isArray(item.numbers) && item.numbers.length === game.count && new Set(item.numbers).size === game.count && item.numbers.every(number => Number.isInteger(number) && number >= game.start && number < game.start + game.total)) && (game.id !== 'dia' || (Number.isInteger(item.month) && item.month >= 0 && item.month < 12));
-    }).slice(0, 30).map(item => ({ game: item.game, ...(Number.isInteger(item.contest)&&item.contest>0?{contest:item.contest}:{}), ...(item.game === 'mega' && item.special === 'virada' ? {special:'virada',contest:3100} : {}), numbers: ['loteca','super'].includes(item.game) ? [] : [...item.numbers].sort((a, b) => a - b), month: item.game === 'dia' ? item.month : null, ...(item.game === 'super' ? {columns:item.columns.map(column=>[...column].sort((a,b)=>a-b))} : {}), ...(item.game === 'loteca' ? {picks:[...item.picks],contest:item.contest} : {}), ...(item.game === 'timemania' ? {team:item.team} : {}), ...(item.game === 'milionaria' ? {trevos:[...item.trevos].sort((a,b)=>a-b)} : {}), repeats: ['mega','facil','quina','milionaria','mania','timemania','dupla','dia','super'].includes(item.game) ? item.repeats ?? 1 : 1 }));
+    }).slice(0, 30).map(item => ({ game: item.game, ...(Number.isInteger(item.contest)&&item.contest>0?{contest:item.contest}:{}), ...(item.game === 'mega' && item.special === 'virada' ? {special:'virada',contest:currentContest('mega',true)} : {}), numbers: ['loteca','super'].includes(item.game) ? [] : [...item.numbers].sort((a, b) => a - b), month: item.game === 'dia' ? item.month : null, ...(item.game === 'super' ? {columns:item.columns.map(column=>[...column].sort((a,b)=>a-b))} : {}), ...(item.game === 'loteca' ? {picks:[...item.picks],contest:item.contest} : {}), ...(item.game === 'timemania' ? {team:item.team} : {}), ...(item.game === 'milionaria' ? {trevos:[...item.trevos].sort((a,b)=>a-b)} : {}), repeats: ['mega','facil','quina','milionaria','mania','timemania','dupla','dia','super'].includes(item.game) ? item.repeats ?? 1 : 1 }));
   } catch (_) {}
   function persist() {
     try { localStorage.setItem(storageKey, JSON.stringify(cart)); } catch (_) {}
@@ -188,8 +189,9 @@
         repeatNote.textContent = `Teimosinha: ${item.repeats} concursos · demonstração`;
         content.append(repeatNote);
       }
-      const first=item.contest||Number(exampleDraws[item.game].contest);
-      const metadata=[['cart-contest','Concurso',`${first}${item.repeats>1?' a '+(first+item.repeats-1):''}`],['cart-date','Data do sorteio',item.special === 'virada' ? '01/01/2027' : exampleDraws[item.game].date],['cart-item-value','Valor da aposta',formatCartMoney(referencePrice(item))]];
+      const first=item.contest||currentContest(item.game,item.special==='virada')||Number(exampleDraws[item.game].contest);
+      const latestDraw=window.homeProductReference?.draws?.[item.special==='virada'?'virada':item.game];
+      const metadata=[['cart-contest','Concurso',`${first}${item.repeats>1?' a '+(first+item.repeats-1):''}`],['cart-date','Data do sorteio',latestDraw?.date||exampleDraws[item.game].date],['cart-item-value','Valor da aposta',formatCartMoney(referencePrice(item))]];
       metadata.forEach(([className,label,value])=>{const cell=document.createElement('div');cell.className=className;const caption=document.createElement('span');caption.className='cart-meta-label';caption.textContent=label;const text=document.createElement('span');text.textContent=value;cell.append(caption,text);article.append(cell);});
       if(item.game!=='loteca' && item.special !== 'virada'){
         const options=cartRepeatOptions(item.game), position=options.indexOf(item.repeats||1);
@@ -365,16 +367,16 @@
           vip:[['mega',60,10,1],['facil',25,16,1],['quina',80,8,1],['milionaria',50,8,1]]
         }[kind];
         for(const [game,total,count,repeats] of specifications){
-          additions.push({game,...(['monthly','elas'].includes(kind)?{contest:{mega:3086,facil:3829,quina:7167,milionaria:407,dupla:3032,mania:2999,dia:1347,super:922}[game]}:{}),...(kind==='virada'?{special:'virada',contest:3100}:{}),numbers:randomNumbers(total,count),repeats,month:game==='dia'?Math.floor(Math.random()*12):null,...(game==='milionaria'?{trevos:randomNumbers(6,2)}:{}),...(game==='timemania'?{team:window.timemaniaTeams[Math.floor(Math.random()*window.timemaniaTeams.length)]}:{})});
+          additions.push({game,...(['monthly','elas'].includes(kind)?{contest:currentContest(game)}:{}),...(kind==='virada'?{special:'virada',contest:currentContest('mega',true)}:{}),numbers:randomNumbers(total,count),repeats,month:game==='dia'?Math.floor(Math.random()*12):null,...(game==='milionaria'?{trevos:randomNumbers(6,2)}:{}),...(game==='timemania'?{team:window.timemaniaTeams[Math.floor(Math.random()*window.timemaniaTeams.length)]}:{})});
         }
         if(kind==='milionario'){
-          for(let game=0;game<2;game++)additions.push({game:'super',...(kind==='monthly'?{contest:922}:{}),numbers:[],columns:Array.from({length:7},()=>[Math.floor(Math.random()*10)]),month:null,repeats:1});
+          for(let game=0;game<2;game++)additions.push({game:'super',...(kind==='monthly'?{contest:currentContest('super')}:{}),numbers:[],columns:Array.from({length:7},()=>[Math.floor(Math.random()*10)]),month:null,repeats:1});
         }
         if(kind==='monthly'||kind==='chance'||kind==='sorte'||kind==='elas'){
         const repeats=kind==='sorte'||kind==='elas'?1:kind==='chance'?3:12;
         const numbers=randomNumbers(100,50,0), selected=new Set(numbers);
-        additions.push({game:'mania',...(kind==='monthly'?{contest:2999}:{}),numbers,month:null,repeats},{game:'mania',...(kind==='monthly'?{contest:2999}:{}),numbers:Array.from({length:100},(_,i)=>i).filter(n=>!selected.has(n)),month:null,repeats});
-        for(let game=0;game<(kind==='sorte'?4:1);game++)additions.push({game:'super',...(kind==='monthly'?{contest:922}:{}),numbers:[],columns:Array.from({length:7},()=>[Math.floor(Math.random()*10)]),month:null,repeats});
+        additions.push({game:'mania',...(kind==='monthly'?{contest:currentContest('mania')}:{}),numbers,month:null,repeats},{game:'mania',...(kind==='monthly'?{contest:currentContest('mania')}:{}),numbers:Array.from({length:100},(_,i)=>i).filter(n=>!selected.has(n)),month:null,repeats});
+        for(let game=0;game<(kind==='sorte'?4:1);game++)additions.push({game:'super',...(kind==='monthly'?{contest:currentContest('super')}:{}),numbers:[],columns:Array.from({length:7},()=>[Math.floor(Math.random()*10)]),month:null,repeats});
         }
       }
       cart.push(...additions);persist();
@@ -389,16 +391,16 @@
     addMilionariaGame: (numbers,trevos,repeats) => {
       if (!validMilionaria(numbers,trevos,repeats)) return {ok:false,message:'Confira os números, trevos e concursos.'};
       if (cart.length>=30) return {ok:false,message:'O carrinho já tem 30 combinações.'};
-      cart.push({game:'milionaria',contest:407,numbers:[...numbers].sort((a,b)=>a-b),trevos:[...trevos].sort((a,b)=>a-b),month:null,repeats});
+      cart.push({game:'milionaria',contest:currentContest('milionaria'),numbers:[...numbers].sort((a,b)=>a-b),trevos:[...trevos].sort((a,b)=>a-b),month:null,repeats});
       persist();return {ok:true};
     },
     addManiaGame: (numbers, repeats, mirror = false) => {
       if (!validMania(numbers, repeats) || typeof mirror !== 'boolean') return {ok:false,message:'Escolha 50 números de 00 a 99 e confira os concursos.'};
       if (cart.length + (mirror ? 2 : 1) > 30) return {ok:false,message:'Não há espaço no carrinho para esta combinação. Remova um jogo antes de continuar.'};
-      cart.push({game:'mania',contest:2999,numbers:[...numbers].sort((a,b)=>a-b),month:null,repeats});
+      cart.push({game:'mania',contest:currentContest('mania'),numbers:[...numbers].sort((a,b)=>a-b),month:null,repeats});
       if (mirror) {
         const original = new Set(numbers);
-        cart.push({game:'mania',contest:2999,numbers:Array.from({length:100},(_,i)=>i).filter(n=>!original.has(n)),month:null,repeats});
+        cart.push({game:'mania',contest:currentContest('mania'),numbers:Array.from({length:100},(_,i)=>i).filter(n=>!original.has(n)),month:null,repeats});
       }
       persist();
       return {ok:true};
@@ -406,28 +408,28 @@
     addTimemaniaGame: (numbers, repeats, team) => {
       if (!validTimemania(numbers, repeats, team)) return {ok:false,message:'Escolha 10 números, um Time do Coração e confira os concursos.'};
       if (cart.length >= 30) return {ok:false,message:'O carrinho já tem 30 combinações. Remova um jogo antes de continuar.'};
-      cart.push({game:'timemania',contest:2468,numbers:[...numbers].sort((a,b)=>a-b),month:null,repeats,team});
+      cart.push({game:'timemania',contest:currentContest('timemania'),numbers:[...numbers].sort((a,b)=>a-b),month:null,repeats,team});
       persist();
       return {ok:true};
     },
     addQuinaGame: (numbers, repeats) => {
       if (!validQuina(numbers, repeats)) return { ok: false, message: 'Confira os números e a quantidade de concursos.' };
       if (cart.length >= 30) return { ok: false, message: 'O carrinho já tem 30 combinações.' };
-      cart.push({ game: 'quina', contest:7173, numbers: [...numbers].sort((a,b) => a-b), month: null, repeats });
+      cart.push({ game: 'quina', contest:currentContest('quina'), numbers: [...numbers].sort((a,b) => a-b), month: null, repeats });
       persist();
       return { ok: true };
     },
     addDuplaGame: (numbers, repeats) => {
       if (!validDupla(numbers, repeats)) return {ok:false,message:'Escolha de 6 a 15 números e confira os concursos.'};
       if (cart.length >= 30) return {ok:false,message:'O carrinho já tem 30 combinações. Remova um jogo antes de continuar.'};
-      cart.push({game:'dupla',contest:3032,numbers:[...numbers].sort((a,b)=>a-b),month:null,repeats});
+      cart.push({game:'dupla',contest:currentContest('dupla'),numbers:[...numbers].sort((a,b)=>a-b),month:null,repeats});
       persist();
       return {ok:true};
     },
     addDiaGame: (numbers, repeats, month) => {
       if (!validDia(numbers, repeats, month)) return {ok:false,message:'Escolha de 7 a 15 números, um Mês da Sorte e confira os concursos.'};
       if (cart.length >= 30) return {ok:false,message:'O carrinho já tem 30 combinações. Remova um jogo antes de continuar.'};
-      cart.push({game:'dia',contest:1347,numbers:[...numbers].sort((a,b)=>a-b),month,repeats});
+      cart.push({game:'dia',contest:currentContest('dia'),numbers:[...numbers].sort((a,b)=>a-b),month,repeats});
       persist();
       return {ok:true};
     },
@@ -441,13 +443,13 @@
     addSuperGame: (columns,repeats=1) => {
       if(!window.superSeteRules.valid(columns,repeats))return {ok:false,message:'Confira as sete colunas, a distribuição dos números e os concursos.'};
       if(cart.length>=30)return {ok:false,message:'O carrinho já tem 30 combinações. Remova um jogo antes de continuar.'};
-      cart.push({game:'super',contest:922,numbers:[],columns:columns.map(column=>[...column].sort((a,b)=>a-b)),month:null,repeats});
+      cart.push({game:'super',contest:currentContest('super'),numbers:[],columns:columns.map(column=>[...column].sort((a,b)=>a-b)),month:null,repeats});
       persist();return {ok:true};
     },
     addFacilGame: (numbers, repeats) => {
       if (!validFacil(numbers, repeats)) return { ok: false, message: 'Confira os números e a quantidade de concursos.' };
       if (cart.length >= 30) return { ok: false, message: 'O carrinho já tem 30 combinações.' };
-      cart.push({ game: 'facil', contest:3829, numbers: [...numbers].sort((a,b) => a-b), month: null, repeats });
+      cart.push({ game: 'facil', contest:currentContest('facil'), numbers: [...numbers].sort((a,b) => a-b), month: null, repeats });
       persist();
       return { ok: true };
     },
@@ -455,12 +457,18 @@
       if (virada) repeats = 1;
       if (!validMega(numbers, repeats)) return { ok: false, message: 'Confira os números e a quantidade de concursos.' };
       if (cart.length >= 30) return { ok: false, message: 'O carrinho já tem 30 combinações. Remova um jogo antes de adicionar outro.' };
-      cart.push({ game: 'mega', ...(virada ? {special:'virada',contest:3100} : {contest:3090}), numbers: [...numbers].sort((a, b) => a - b), month: null, repeats });
+      cart.push({ game: 'mega', ...(virada ? {special:'virada',contest:currentContest('mega',true)} : {contest:currentContest('mega')}), numbers: [...numbers].sort((a, b) => a - b), month: null, repeats });
       persist();
       return { ok: true };
     }
   };
   syncNavigation();
+  window.addEventListener('lottery:prizes-updated', () => {
+    renderCards();
+    cart = cart.map(item => ({...item, contest:currentContest(item.game,item.special === 'virada') || item.contest}));
+    persist();
+    renderCart();
+  });
   renderCards();
   persist();
 })();

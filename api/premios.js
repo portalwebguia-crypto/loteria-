@@ -1,7 +1,7 @@
 'use strict';
 const {endpoint, requireMethod, json} = require('../lib/api-bootstrap.js');
 
-const sources = {mega:'megasena', quina:'quina', facil:'lotofacil', milionaria:'maismilionaria', timemania:'timemania', dupla:'duplasena', dia:'diadesorte', super:'supersete'};
+const sources = {mega:'megasena', quina:'quina', facil:'lotofacil', milionaria:'maismilionaria', timemania:'timemania', dupla:'duplasena', dia:'diadesorte', super:'supersete', mania:'lotomania', loteca:'loteca'};
 let cached, expires = 0;
 module.exports = endpoint(async (req, res) => {
   requireMethod(req, res, 'GET');
@@ -15,7 +15,8 @@ module.exports = endpoint(async (req, res) => {
       const data = await response.json();
       const parts = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(data.dataProximoConcurso || '');
       const date = parts && `${parts[3]}-${parts[2]}-${parts[1]}`;
-      if (date && date >= today && Number.isFinite(data.valorEstimadoProximoConcurso) && data.valorEstimadoProximoConcurso > 0) prizes[game] = {amount:data.valorEstimadoProximoConcurso, contest:data.numeroConcursoProximo, date};
+      const contest = Number(data.numeroConcursoProximo);
+      if (date && date >= today && Number.isInteger(contest) && contest > 0 && Number.isFinite(data.valorEstimadoProximoConcurso) && data.valorEstimadoProximoConcurso > 0) prizes[game] = {amount:data.valorEstimadoProximoConcurso, contest, date};
     } catch (_) { /* uma fonte indisponível não deve impedir as demais */ }
   }));
   if (today <= '2026-12-31') prizes.virada = {amount:1000000000, contest:3100, date:'2027-01-01'};
