@@ -1,6 +1,10 @@
 ﻿# Pagamentos BlackCat em Node.js / Vercel
 
-A pasta api usa JavaScript. O checkout suporta PIX direto por chave cadastrada no painel e, opcionalmente, BlackCat. O PIX direto ativo tem prioridade sobre o gateway. A simulacao fica restrita a desenvolvimento/preview. Na producao, sem uma opcao real configurada, o checkout informa a pendencia em vez de gerar codigo ficticio.
+A pasta api usa JavaScript. O checkout suporta PIX direto por chave cadastrada no painel e, opcionalmente, Pingupag, Shark Payments ou BlackCat. O PIX direto ativo tem prioridade; entre gateways, Pingupag tem prioridade quando configurado, seguido por Shark Payments e BlackCat. A simulacao fica restrita a desenvolvimento/preview. Na producao, sem uma opcao real configurada, o checkout informa a pendencia em vez de gerar codigo ficticio.
+
+## Pingupag
+
+Configure `PINGUPAG_API_KEY` como segredo e `PINGUPAG_API_BASE_URL` como URL HTTPS terminando em `/gateway/v1`. A chave fica somente no servidor. O checkout pede nome, e-mail, CPF e telefone, conforme a documentacao da API, e envia esses dados para o endpoint configurado. A documentacao atualmente vinculada ao portal lista `https://pagamento-processador.org.ua/gateway/v1`; confirme esse dominio com o suporte da Pingupag antes de configurar a URL. O projeto consulta o status pela API; nao configure credenciais no navegador.
 
 ## PIX direto: cadastrar sua chave no painel
 

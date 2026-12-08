@@ -118,7 +118,7 @@
   function configureEnvironment(info) {
     live = info.environment === 'live' && info.simulation === false;
     manualPix = live && info.provider === 'direct-pix';
-    requiresBuyerIdentity = live && info.provider === 'blackcat';
+    requiresBuyerIdentity = live && ['blackcat','pingupag'].includes(info.provider);
     modal.querySelector('.payment-status').classList.toggle('payment-status--plain', manualPix);
     if (!live && (info.environment !== 'simulation' || info.simulation !== true)) throw new Error('Ambiente de pagamento inválido.');
     form.querySelector('.payment-consent').hidden = false;
@@ -134,7 +134,9 @@
       ? 'Li e aceito os termos de pagamento e estou ciente de que meu bilhete será confirmado após a validação da compra.'
       : info.provider === 'shark-payments'
         ? 'Autorizo o envio do meu nome e e-mail à Shark Payments para processar este pagamento.'
-        : 'Li os termos e a política de privacidade do operador e autorizo o envio dos dados necessários à BlackCat para processar este pagamento.';
+        : info.provider === 'pingupag'
+          ? 'Autorizo o envio do meu nome, e-mail, CPF e telefone à Pingupag para processar este pagamento.'
+          : 'Li os termos e a política de privacidade do operador e autorizo o envio dos dados necessários à BlackCat para processar este pagamento.';
     submit.querySelector('.payment-option-caption').textContent = 'Gerar PIX';
     modal.querySelector('.payment-pix-banner .payment-option-caption').textContent = 'Pagamento PIX';
     const headings = modal.querySelectorAll('.payment-qr-card h3');
