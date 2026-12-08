@@ -69,6 +69,15 @@ module.exports = endpoint(async (req, res) => {
     if (input.confirm !== true) throw new ApiError(422, 'Confirme a limpeza do histórico de visitas.');
     return json(res, await require('../lib/visitors.js').clear());
   }
+  if (input.action === 'clear-orders') {
+    if (input.confirm !== true) throw new ApiError(422, 'Confirme a limpeza da lista de pedidos.');
+    const cleared = Number(await store.command('EVAL', `
+      local count = redis.call('ZCARD', KEYS[1])
+      redis.call('DEL', KEYS[1])
+      return count
+    `, 1, 'directpix:orders'));
+    return json(res, {cleared});
+  }
   if (input.action === 'save') return json(res, {settings:await pix.saveSettings(input.settings)});
   if (input.action === 'confirm') return json(res, await pix.confirmPayment(input));
   throw new ApiError(400, 'Ação inválida.');

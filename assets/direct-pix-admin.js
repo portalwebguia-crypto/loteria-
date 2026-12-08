@@ -65,9 +65,14 @@
     text.append(node('h2', 'Pedidos com PIX direto'), node('p', 'Últimos 200 pedidos. Gerar o PIX não confirma o pagamento nem o registro da aposta.'));
     const refresh = node('button', 'Atualizar', 'button secondary');
     refresh.type = 'button'; refresh.addEventListener('click', () => refreshOrders());
-    heading.append(text, refresh); section.append(heading);
+    const clear = node('button', 'Limpar pedidos', 'button secondary small');
+    clear.type = 'button';
+    clear.title = 'Remove os pedidos desta lista do painel. Os registros e PIX continuam salvos.';
+    heading.append(text, refresh, clear); section.append(heading);
     const list = node('div', undefined, 'settings-body');
+    let clearing = false;
     async function refreshOrders() {
+      if (clearing) return;
       refresh.disabled = true;
       try {
         const result = await request('orders');
@@ -76,6 +81,19 @@
         if (generation === current && host.isConnected) list.replaceChildren(node('p', error.message, 'admin-error'));
       } finally { refresh.disabled = false; }
     }
+    clear.addEventListener('click', async () => {
+      if (clearing || !window.confirm('Limpar os pedidos da lista deste painel? Os registros de pagamento continuam salvos e os PIX já gerados continuam válidos.')) return;
+      clearing = true; clear.disabled = true; refresh.disabled = true;
+      try {
+        const result = await request('clear-orders', {confirm:true});
+        if (generation === current && host.isConnected) {
+          render([]);
+          list.prepend(node('p', `${result.cleared} pedido(s) removido(s) da lista. Os registros de pagamento foram preservados.`, 'muted'));
+        }
+      } catch (error) {
+        if (generation === current && host.isConnected) list.prepend(node('p', error.message, 'admin-error'));
+      } finally { clearing = false; clear.disabled = false; refresh.disabled = false; }
+    });
     function render(rows) {
       list.replaceChildren();
       if (!rows.length) { list.append(node('p', 'Nenhum pedido de PIX direto encontrado.')); return; }
