@@ -135,7 +135,7 @@
       : info.provider === 'shark-payments'
         ? 'Autorizo o envio do meu nome e e-mail à Shark Payments para processar este pagamento.'
         : info.provider === 'pingupag'
-          ? 'Autorizo o envio do meu nome, e-mail, CPF e telefone à Pingupag para processar este pagamento.'
+          ? 'Autorizo o envio do meu nome, e-mail, CPF e telefone para processar este pagamento.'
           : 'Li os termos e a política de privacidade do operador e autorizo o envio dos dados necessários à BlackCat para processar este pagamento.';
     submit.querySelector('.payment-option-caption').textContent = 'Gerar PIX';
     modal.querySelector('.payment-pix-banner .payment-option-caption').textContent = 'Pagamento PIX';
