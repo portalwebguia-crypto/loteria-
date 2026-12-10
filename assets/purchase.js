@@ -21,18 +21,18 @@
   let prizes = {};
   const referencePrizes = {
     virada:{amount:1000000000,label:'R$ 1 Bilhão',contest:3100,date:'2027-01-01'},
-    mega:{amount:3500000,label:'R$ 3,5 Milhões',contest:3096,date:'2026-12-08'},
-    facil:{amount:2000000,label:'R$ 2 Milhões',contest:3849,date:'2026-12-08'},
-    quina:{amount:6300000,label:'R$ 6,3 Milhões',contest:7181,date:'2026-12-08'},
-    loteca:{amount:1000000,label:'R$ 1 Milhão',contest:1287,date:'2026-12-12'},
-    milionaria:{amount:123000000,label:'R$ 123 Milhões',contest:414,date:'2026-12-09'},
-    timemania:{amount:33500000,label:'R$ 33,5 Milhões',contest:2478,date:'2026-12-08'},
-    dupla:{amount:19500000,label:'R$ 19,5 Milhões',contest:3042,date:'2026-12-09'},
-    dia:{amount:100000,label:'R$ 100 Mil',contest:1367,date:'2026-12-08'},
-    super:{amount:1200000,label:'R$ 1,2 Milhão',contest:932,date:'2026-12-09'},
-    mania:{amount:1800000,label:'R$ 1,8 Milhão',contest:3009,date:'2026-12-09'}
+    mega:{amount:7000000,label:'R$ 7 Milh\u00f5es',contest:3097,date:'2026-12-10'},
+    facil:{amount:2000000,label:'R$ 2 Milh\u00f5es',contest:3851,date:'2026-12-10'},
+    quina:{amount:8000000,label:'R$ 8 Milh\u00f5es',contest:7183,date:'2026-12-10'},
+    loteca:{amount:2000000,label:'R$ 2 Milh\u00f5es',contest:1289,date:'2026-12-12'},
+    milionaria:{amount:124000000,label:'R$ 124 Milh\u00f5es',contest:415,date:'2026-12-11'},
+    timemania:{amount:34500000,label:'R$ 34,5 Milh\u00f5es',contest:2479,date:'2026-12-10'},
+    dupla:{amount:19800000,label:'R$ 19,8 Milh\u00f5es',contest:3043,date:'2026-12-11'},
+    dia:{amount:450000,label:'R$ 450 Mil',contest:1369,date:'2026-12-10'},
+    super:{amount:1300000,label:'R$ 1,3 Milh\u00e3o',contest:933,date:'2026-12-11'},
+    mania:{amount:2500000,label:'R$ 2,5 Milh\u00f5es',contest:3010,date:'2026-12-11'},
   };
-  const drawTimes = {virada:'11h00',mega:'11h00',facil:'11h00',quina:'11h00',loteca:'13h00',milionaria:'21h00',timemania:'11h00',dupla:'21h00',dia:'11h00',super:'21h00'};
+  const drawTimes = {virada:'11h00',mega:'21h00',facil:'21h00',quina:'21h00',loteca:'14h00',milionaria:'21h00',timemania:'21h00',dupla:'21h00',dia:'21h00',super:'21h00',mania:'21h00'};
   const prizeFor = game => prizes[game] || referencePrizes[game] || null;
   function drawTime(game, date) {
     if (game === 'virada') return '11h00';
@@ -45,7 +45,8 @@
     if (game === 'virada') return '2026-12-31T22:00:00-03:00';
     const weekday = new Date(`${date}T12:00:00Z`).getUTCDay();
     const hour = game === 'loteca' ? 14 : weekday === 0 ? 10 : 20;
-    return `${date}T${String(hour).padStart(2,'0')}:00:00-03:00`;
+    const minute = weekday === 0 && game !== 'loteca' ? 45 : 0;
+    return `${date}T${String(hour).padStart(2,'0')}:${String(minute).padStart(2,'0')}:00-03:00`;
   }
   function countdownText(deadline) {
     const remaining = Date.parse(deadline) - Date.now();
@@ -326,6 +327,17 @@
     document.querySelector('.purchase-page').scrollIntoView({behavior:'smooth',block:'start'});
   }));
   update();
-  fetch('../api/boloes', {cache:'no-store', signal:AbortSignal.timeout(10000)}).then(response => { if (!response.ok) throw new Error(); return response.json(); }).then(result => { pools = Array.isArray(result.pools) ? result.pools : []; }).catch(() => { loadError = true; }).finally(() => { poolsLoading = false; update(); });
-  fetch('../api/premios', {cache:'no-store', signal:AbortSignal.timeout(10000)}).then(response => { if (!response.ok) throw new Error(); return response.json(); }).then(result => { prizes = result.prizes || {}; }).catch(() => {}).finally(update);
+  async function refreshPoolData(initial = false) {
+    const [poolResult, prizeResult] = await Promise.allSettled([
+      fetch('../api/boloes', {cache:'no-store', signal:AbortSignal.timeout(10000)}).then(response => { if (!response.ok) throw new Error(); return response.json(); }),
+      fetch('../api/premios', {cache:'no-store', signal:AbortSignal.timeout(10000)}).then(response => { if (!response.ok) throw new Error(); return response.json(); })
+    ]);
+    if (poolResult.status === 'fulfilled') { pools = Array.isArray(poolResult.value.pools) ? poolResult.value.pools : []; loadError = false; }
+    else if (initial) loadError = true;
+    if (prizeResult.status === 'fulfilled') prizes = prizeResult.value.prizes || {};
+    poolsLoading = false;
+    update();
+  }
+  refreshPoolData(true);
+  setInterval(() => refreshPoolData(), 15 * 60 * 1000);
 })();
