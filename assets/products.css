@@ -31,8 +31,7 @@ html{scroll-padding-top:calc(var(--fixed-navigation-height,0px) + 24px)}
 .product-clover i:nth-child(2){transform:rotate(90deg);opacity:.7}
 .product-clover i:nth-child(3){transform:rotate(-90deg);opacity:.7}
 .product-clover i:nth-child(4){transform:rotate(180deg)}
-.product-card.product-mega .product-header{height:60px;min-height:60px;padding:0 62px 0 68px;gap:0;background:#ffb3cf url('product-mega-header.png') no-repeat center;background-size:100% 100%;color:#a90070}
-.product-mega .product-header::before,.product-mega .product-header .product-clover{display:none}
+.product-card.product-mega .product-header{height:60px;min-height:60px;padding:0 62px 0 68px;gap:0;background:#00a94f;color:#fff}
 .product-card.product-mega .product-header h3{font-size:22px;line-height:1;letter-spacing:-.5px}
 .product-card.product-facil .product-header{height:60px;min-height:60px;padding:0 16px 0 68px;gap:0;background:#92278f url('product-lotofacil-header.png') no-repeat center;background-size:100% 100%;color:#fff}
 .product-facil .product-header::before,.product-facil .product-header .product-clover{display:none}
