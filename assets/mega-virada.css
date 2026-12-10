@@ -68,3 +68,4 @@
 /* A arte rosa da campanha geral não pertence à Mega da Virada. */
 .home-refresh.virada-route:not(.cart-route) .campaign-ribbon{display:none}
 .home-refresh.virada-route:not(.cart-route) .hero::before{display:none}
+@media(max-width:450px){.recent-virada .mega-recent-header{height:48px;min-height:48px;padding:0 8px 0 72px}.recent-virada .mega-recent-header::before{width:62px}.recent-virada .mega-recent-header::after{left:12px;top:50%;transform:translateY(-50%);width:26px;height:26px}.recent-virada .mega-recent-header strong{font-size:18px}.recent-virada .mega-recent-header button{flex:0 0 30px;width:30px;height:38px}.recent-virada .mega-recent-header button svg{width:22px;height:24px}}
