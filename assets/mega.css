@@ -65,12 +65,12 @@
 .mega-cart-preview>p{font-size:14px;color:#6b7d8b}
 .mega-all-bets{display:inline-block;max-width:100%;min-height:28px;padding:6px 10px;border:1px solid #36c9b9;border-radius:0;background:#fff;color:#28466b;font:400 12px/1.4 var(--font-text);text-align:left;cursor:pointer}
 .mega-recent-game{padding-bottom:22px}
-.mega-recent-header{position:relative;display:flex;align-items:center;justify-content:space-between;height:42px;min-height:42px;gap:12px;padding:0 8px 0 61px;background:#00a94f;color:#fff}
-.mega-recent-header:before{content:"";position:absolute;inset:0 auto 0 0;width:56px;background:#009449;clip-path:polygon(0 0,100% 0,64% 100%,0 100%)}
-.mega-recent-header:after{content:"";position:absolute;left:8px;top:50%;transform:translateY(-50%);width:27px;height:27px;background:url('product-header-clover.svg') center/contain no-repeat;pointer-events:none}
-.mega-recent-header strong{font:900 18px/1 var(--font-display);letter-spacing:-.4px}
-.mega-recent-header button{display:grid;place-items:center;flex-shrink:0;width:28px;height:36px;border:0;background:transparent;color:#fff;padding:2px;cursor:pointer}
-.mega-recent-header button svg{width:18px;height:20px}
+.mega-recent-header{position:relative;display:flex;align-items:center;justify-content:space-between;height:56px;min-height:56px;gap:12px;padding:0 14px 0 88px;background:#00a94f;color:#fff}
+.mega-recent-header:before{content:"";position:absolute;inset:0 auto 0 0;width:76px;background:#009449;clip-path:polygon(0 0,100% 0,64% 100%,0 100%)}
+.mega-recent-header:after{content:"";position:absolute;left:15px;top:50%;transform:translateY(-50%);width:30px;height:30px;background:url('product-header-clover.svg') center/contain no-repeat;pointer-events:none}
+.mega-recent-header strong{font:900 20px/1 var(--font-display);letter-spacing:-.4px}
+.mega-recent-header button{display:grid;place-items:center;flex-shrink:0;width:34px;height:44px;border:0;background:transparent;color:#fff;padding:2px;cursor:pointer}
+.mega-recent-header button svg{width:24px;height:28px}
 .mega-recent-game p{font-size:15px;line-height:1.4;margin:10px}
 .mega-recent-numbers{display:flex;justify-content:center;flex-wrap:wrap;gap:15px;margin:16px 10px 26px;color:#000;font:700 15px var(--font-text)}
 .mega-cart-total{font:900 23px/1.5 var(--font-display);margin:36px 0 20px}
