@@ -81,7 +81,7 @@
       article.append(header,label,line);
       if(item.team||item.trevos){const extra=document.createElement('p');extra.textContent=item.team?`Time do Coração: ${item.team}`:`Trevos: ${item.trevos.join(' · ')}`;article.append(extra);}
       if(item.game==='dia' && Number.isInteger(item.month)){const monthDetails=document.createElement('p');monthDetails.className='recent-dia-month';monthDetails.setAttribute('aria-label',`Mês da Sorte: ${window.portalMonths[item.month]}`);monthDetails.textContent=window.portalMonths[item.month].toLocaleUpperCase('pt-BR');article.append(monthDetails);}
-      const details=document.createElement('p');const first=item.contest||{mega:3086,facil:3829,quina:7167,milionaria:407,mania:2999,timemania:2468,dupla:3032,dia:1347,super:922}[item.game];
+      const details=document.createElement('p');const first=item.contest||{mega:3098,facil:3852,quina:7184,milionaria:415,mania:3010,timemania:2480,dupla:3043,dia:1370,super:933}[item.game];
       if(first){const contest=document.createElement('span');contest.textContent=`Concurso: ${first}${item.repeats>1?' a '+(first+item.repeats-1):''}`;details.append(contest,document.createElement('br'));}
       details.append(`Valor: ${formatMoney(item.referencePrice)}`);article.append(details);preview.prepend(article);
     });

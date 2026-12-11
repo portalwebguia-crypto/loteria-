@@ -21,14 +21,14 @@
   let prizes = {};
   const referencePrizes = {
     virada:{amount:1000000000,label:'R$ 1 Bilhão',contest:3100,date:'2027-01-01'},
-    mega:{amount:7000000,label:'R$ 7 Milh\u00f5es',contest:3097,date:'2026-12-10'},
-    facil:{amount:2000000,label:'R$ 2 Milh\u00f5es',contest:3851,date:'2026-12-10'},
-    quina:{amount:8000000,label:'R$ 8 Milh\u00f5es',contest:7183,date:'2026-12-10'},
-    loteca:{amount:2000000,label:'R$ 2 Milh\u00f5es',contest:1289,date:'2026-12-12'},
+    mega:{amount:12000000,label:'R$ 12 Milh\u00f5es',contest:3098,date:'2026-12-13'},
+    facil:{amount:5000000,label:'R$ 5 Milh\u00f5es',contest:3852,date:'2026-12-11'},
+    quina:{amount:9200000,label:'R$ 9,2 Milh\u00f5es',contest:7184,date:'2026-12-11'},
+    loteca:{amount:2000000,label:'R$ 2 Milh\u00f5es',contest:1287,date:'2026-12-14'},
     milionaria:{amount:124000000,label:'R$ 124 Milh\u00f5es',contest:415,date:'2026-12-11'},
-    timemania:{amount:34500000,label:'R$ 34,5 Milh\u00f5es',contest:2479,date:'2026-12-10'},
+    timemania:{amount:35500000,label:'R$ 35,5 Milh\u00f5es',contest:2480,date:'2026-12-13'},
     dupla:{amount:19800000,label:'R$ 19,8 Milh\u00f5es',contest:3043,date:'2026-12-11'},
-    dia:{amount:450000,label:'R$ 450 Mil',contest:1369,date:'2026-12-10'},
+    dia:{amount:700000,label:'R$ 700 Mil',contest:1370,date:'2026-12-11'},
     super:{amount:1300000,label:'R$ 1,3 Milh\u00e3o',contest:933,date:'2026-12-11'},
     mania:{amount:2500000,label:'R$ 2,5 Milh\u00f5es',contest:3010,date:'2026-12-11'},
   };
@@ -45,7 +45,7 @@
     if (game === 'virada') return '2026-12-31T22:00:00-03:00';
     const weekday = new Date(`${date}T12:00:00Z`).getUTCDay();
     const hour = game === 'loteca' ? 14 : weekday === 0 ? 10 : 20;
-    const minute = weekday === 0 && game !== 'loteca' ? 45 : 0;
+    const minute = 0;
     return `${date}T${String(hour).padStart(2,'0')}:${String(minute).padStart(2,'0')}:00-03:00`;
   }
   function countdownText(deadline) {
