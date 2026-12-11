@@ -132,11 +132,9 @@
     const consent = form.querySelector('.payment-consent');
     consent.lastChild.textContent = manualPix
       ? 'Li e aceito os termos de pagamento e estou ciente de que meu bilhete será confirmado após a validação da compra.'
-      : info.provider === 'shark-payments'
-        ? 'Autorizo o envio do meu nome e e-mail à Shark Payments para processar este pagamento.'
-        : info.provider === 'pingupag'
-          ? 'Autorizo o envio do meu nome, e-mail, CPF e telefone para processar este pagamento.'
-          : 'Li os termos e a política de privacidade do operador e autorizo o envio dos dados necessários à BlackCat para processar este pagamento.';
+      : info.provider === 'pingupag'
+        ? 'Autorizo o envio do meu nome, e-mail, CPF e telefone para processar este pagamento.'
+        : 'Li os termos e a política de privacidade do operador e autorizo o envio dos dados necessários à BlackCat para processar este pagamento.';
     submit.querySelector('.payment-option-caption').textContent = 'Gerar PIX';
     modal.querySelector('.payment-pix-banner .payment-option-caption').textContent = 'Pagamento PIX';
     const headings = modal.querySelectorAll('.payment-qr-card h3');
