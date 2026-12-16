@@ -1,16 +1,16 @@
-// Initial references are aligned with the 15/12/2026 site cards. CAIXA refreshes prize, contest, and schedule data.
+// Initial references are aligned with the 16/12/2026 site cards. CAIXA refreshes prize, contest, and schedule data.
 window.homeProductReference = {
   draws: {
     virada: {"color":"#00a94f","header":"#00a94f","amount":"1.000.000.000,00","short":"1 Bilh\u00e3o","contest":"3100","day":"Sexta-Feira","date":"01/01/2027","time":"11h00","close":"2026-12-31T22:00:00-03:00","price":"6,00"},
-    mega: {"color":"#00a94f","header":"#00a94f","amount":"16.000.000,00","short":"16 Milh\u00f5es","contest":"3099","day":"Ter\u00e7a-Feira","date":"15/12/2026","close":"2026-12-15T20:00:00-03:00","price":"6,00","time":"21h00"},
-    facil: {"color":"#92278f","amount":"2.000.000,00","short":"2 Milh\u00f5es","contest":"3855","day":"Ter\u00e7a-Feira","date":"15/12/2026","time":"21h00","close":"2026-12-15T20:00:00-03:00","price":"3,50"},
-    quina: {"color":"#1d216d","amount":"16.300.000,00","short":"16,3 Milh\u00f5es","contest":"7187","day":"Ter\u00e7a-Feira","date":"15/12/2026","price":"3,00","time":"21h00","close":"2026-12-15T20:00:00-03:00"},
+    mega: {"color":"#00a94f","header":"#00a94f","amount":"","short":"","contest":"3100","day":"Quinta-Feira","date":"17/12/2026","close":"2026-12-17T20:00:00-03:00","price":"6,00","time":"21h00"},
+    facil: {"color":"#92278f","amount":"2.000.000,00","short":"2 Milh\u00f5es","contest":"3856","day":"Quarta-Feira","date":"16/12/2026","time":"21h00","close":"2026-12-16T20:00:00-03:00","price":"3,50"},
+    quina: {"color":"#1d216d","amount":"17.500.000,00","short":"17,5 Milh\u00f5es","contest":"7188","day":"Quarta-Feira","date":"16/12/2026","price":"3,00","time":"21h00","close":"2026-12-16T20:00:00-03:00"},
     milionaria: {"color":"#2b327d","amount":"125.000.000,00","short":"125 Milh\u00f5es","contest":"416","day":"Quarta-Feira","date":"16/12/2026","close":"2026-12-16T20:00:00-03:00","price":"6,00","time":"21h00"},
     mania: {"color":"#ed7900","amount":"4.000.000,00","short":"4 Milh\u00f5es","contest":"3012","day":"Quarta-Feira","date":"16/12/2026","close":"2026-12-16T20:00:00-03:00","price":"3,00","time":"21h00"},
-    timemania: {"color":"#00863d","header":"#fff200","button":"#fff200","amount":"36.200.000,00","short":"36,2 Milh\u00f5es","contest":"2481","day":"Ter\u00e7a-Feira","date":"15/12/2026","close":"2026-12-15T20:00:00-03:00","price":"3,50","time":"21h00"},
+    timemania: {"color":"#00863d","header":"#fff200","button":"#fff200","amount":"200.000,00","short":"200 Mil","contest":"2482","day":"Quinta-Feira","date":"17/12/2026","close":"2026-12-17T20:00:00-03:00","price":"3,50","time":"21h00"},
     dupla: {"color":"#af2942","amount":"300.000,00","short":"300 Mil","contest":"3045","day":"Quarta-Feira","date":"16/12/2026","close":"2026-12-16T20:00:00-03:00","price":"3,00","time":"21h00"},
     loteca: {"color":"#f1162b","amount":"3.500.000,00","short":"3,5 Milh\u00f5es","contest":"1290","day":"S\u00e1bado","date":"19/12/2026","time":"15h45","label":"Apura\u00e7\u00e3o","close":"2026-12-19T14:00:00-03:00","price":"4,00","pool":false},
-    dia: {"color":"#ad9718","header":"#e8c41e","amount":"1.400.000,00","short":"1,4 Milh\u00e3o","contest":"1373","day":"Ter\u00e7a-Feira","date":"15/12/2026","close":"2026-12-15T20:00:00-03:00","price":"2,50","time":"21h00"},
+    dia: {"color":"#ad9718","header":"#e8c41e","amount":"100.000,00","short":"100 Mil","contest":"1374","day":"Quarta-Feira","date":"16/12/2026","close":"2026-12-16T20:00:00-03:00","price":"2,50","time":"21h00"},
     super: {"color":"#00863d","header":"#bddb29","button":"#85a332","amount":"1.450.000,00","short":"1,4 Milh\u00e3o","contest":"935","day":"Quarta-Feira","date":"16/12/2026","close":"2026-12-16T20:00:00-03:00","price":"3,00","time":"21h00"}
   },
   countdown(close) {
@@ -29,7 +29,7 @@ window.homeProductReference.applyOfficialPrizes = function(prizes) {
   const million = new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1});
   for (const [id, prize] of Object.entries(prizes)) {
     const draw = this.draws[id];
-    if (!draw || !Number.isFinite(prize?.amount) || !Number.isInteger(Number(prize?.contest)) || typeof prize?.date !== 'string') continue;
+    if (!draw || !Number.isFinite(prize?.amount) || prize.amount <= 0 || !Number.isInteger(Number(prize?.contest)) || typeof prize?.date !== 'string') continue;
     const parsed = new Date(`${prize.date}T12:00:00Z`);
     if (Number.isNaN(parsed.valueOf())) continue;
     draw.amount = new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}).format(prize.amount);
@@ -72,6 +72,7 @@ async function refreshOfficialPrizes() {
 }
 const referencePrizes = {};
 for (const [id, draw] of Object.entries(window.homeProductReference.draws)) {
+  if (!draw.amount) continue;
   referencePrizes[id] = {
     amount: Number(draw.amount.replace(/\./g, '').replace(',', '.')),
     contest: Number(draw.contest),

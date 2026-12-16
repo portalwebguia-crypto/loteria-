@@ -21,14 +21,14 @@
   let prizes = {};
   const referencePrizes = {
     virada:{amount:1000000000,label:'R$ 1 Bilhão',contest:3100,date:'2027-01-01'},
-    mega:{amount:16000000,label:'R$ 16 Milh\u00f5es',contest:3099,date:'2026-12-15'},
-    facil:{amount:2000000,label:'R$ 2 Milh\u00f5es',contest:3855,date:'2026-12-15'},
-    quina:{amount:16300000,label:'R$ 16,3 Milh\u00f5es',contest:7187,date:'2026-12-15'},
+    mega:{amount:0,label:'',contest:3100,date:'2026-12-17'},
+    facil:{amount:2000000,label:'R$ 2 Milh\u00f5es',contest:3856,date:'2026-12-16'},
+    quina:{amount:17500000,label:'R$ 17,5 Milh\u00f5es',contest:7188,date:'2026-12-16'},
     loteca:{amount:3500000,label:'R$ 3,5 Milh\u00f5es',contest:1290,date:'2026-12-19'},
     milionaria:{amount:125000000,label:'R$ 125 Milh\u00f5es',contest:416,date:'2026-12-16'},
-    timemania:{amount:36200000,label:'R$ 36,2 Milh\u00f5es',contest:2481,date:'2026-12-15'},
+    timemania:{amount:200000,label:'R$ 200 Mil',contest:2482,date:'2026-12-17'},
     dupla:{amount:300000,label:'R$ 300 Mil',contest:3045,date:'2026-12-16'},
-    dia:{amount:1400000,label:'R$ 1,4 Milh\u00e3o',contest:1373,date:'2026-12-15'},
+    dia:{amount:100000,label:'R$ 100 Mil',contest:1374,date:'2026-12-16'},
     super:{amount:1450000,label:'R$ 1,45 Milh\u00e3o',contest:935,date:'2026-12-16'},
     mania:{amount:4000000,label:'R$ 4 Milh\u00f5es',contest:3012,date:'2026-12-16'},
   };
@@ -36,7 +36,7 @@
   const prizeFor = game => prizes[game] || referencePrizes[game] || null;
   function drawTime(game, date) {
     if (game === 'virada') return '11h00';
-    if (game === 'loteca') return '14h00';
+    if (game === 'loteca') return '15h45';
     if (!date) return drawTimes[game] || 'consulte o horário oficial';
     return new Date(`${date}T12:00:00Z`).getUTCDay() === 0 ? '11h00' : '21h00';
   }
@@ -146,7 +146,7 @@
     document.getElementById('mega-pool-price').textContent = megaPrices.length ? 'Cotas a partir de ' + new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Math.min(...megaPrices)/100) : 'Consulte os bolões cadastrados';
     document.getElementById('mega-name').textContent = ({mega:'Mega-Sena',facil:'Lotofácil',milionaria:'+Milionária',timemania:'Timemania',dupla:'Dupla Sena',dia:'Dia de Sorte',super:'Super Sete'})[select.value] || 'Mega-Sena';
     const megaPrize = prizeFor(select.value);
-    document.getElementById('mega-prize').textContent = megaPrize ? (megaPrize.amount >= 1000000 ? `R$ ${new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2}).format(megaPrize.amount / 1000000)} ${megaPrize.amount === 1000000 ? 'Milhão' : 'Milhões'}` : megaPrize.amount >= 1000 ? `R$ ${new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2}).format(megaPrize.amount / 1000)} Mil` : new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}).format(megaPrize.amount)) : 'Prêmio indisponível';
+    document.getElementById('mega-prize').textContent = megaPrize?.amount > 0 ? (megaPrize.amount >= 1000000 ? `R$ ${new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2}).format(megaPrize.amount / 1000000)} ${megaPrize.amount === 1000000 ? 'Milhão' : 'Milhões'}` : megaPrize.amount >= 1000 ? `R$ ${new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2}).format(megaPrize.amount / 1000)} Mil` : new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}).format(megaPrize.amount)) : 'Prêmio indisponível';
     document.getElementById('mega-contest').textContent = megaPrize ? `Prêmio estimado do concurso ${megaPrize.contest}` : 'Estimativa indisponível no momento';
     if (select.value === 'super' && !megaPrize) {
       document.getElementById('mega-prize').textContent = 'R$ 700 Mil';
