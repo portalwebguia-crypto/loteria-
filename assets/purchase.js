@@ -21,22 +21,22 @@
   let prizes = {};
   const referencePrizes = {
     virada:{amount:1000000000,label:'R$ 1 Bilhão',contest:3100,date:'2027-01-01'},
-    mega:{amount:0,label:'',contest:3100,date:'2026-12-17'},
-    facil:{amount:2000000,label:'R$ 2 Milh\u00f5es',contest:3856,date:'2026-12-16'},
-    quina:{amount:17500000,label:'R$ 17,5 Milh\u00f5es',contest:7188,date:'2026-12-16'},
-    loteca:{amount:3500000,label:'R$ 3,5 Milh\u00f5es',contest:1290,date:'2026-12-19'},
-    milionaria:{amount:125000000,label:'R$ 125 Milh\u00f5es',contest:416,date:'2026-12-16'},
-    timemania:{amount:200000,label:'R$ 200 Mil',contest:2482,date:'2026-12-17'},
-    dupla:{amount:300000,label:'R$ 300 Mil',contest:3045,date:'2026-12-16'},
-    dia:{amount:100000,label:'R$ 100 Mil',contest:1374,date:'2026-12-16'},
-    super:{amount:1450000,label:'R$ 1,45 Milh\u00e3o',contest:935,date:'2026-12-16'},
-    mania:{amount:4000000,label:'R$ 4 Milh\u00f5es',contest:3012,date:'2026-12-16'},
+    mega:{amount:0,label:'',contest:3101,date:'2026-12-24'},
+    facil:{amount:6000000,label:'R$ 6 Milh\u00f5es',contest:3860,date:'2026-12-21'},
+    quina:{amount:2200000,label:'R$ 2,2 Milh\u00f5es',contest:7192,date:'2026-12-21'},
+    loteca:{amount:3500000,label:'R$ 3,5 Milh\u00f5es',contest:1291,date:'2027-01-09'},
+    milionaria:{amount:129000000,label:'R$ 129 Milh\u00f5es',contest:418,date:'2026-12-23'},
+    timemania:{amount:600000,label:'R$ 600 Mil',contest:2484,date:'2026-12-22'},
+    dupla:{amount:670000,label:'R$ 670 Mil',contest:3047,date:'2026-12-21'},
+    dia:{amount:900000,label:'R$ 900 Mil',contest:1378,date:'2026-12-21'},
+    super:{amount:1750000,label:'R$ 1,75 Milh\u00e3o',contest:937,date:'2026-12-21'},
+    mania:{amount:5800000,label:'R$ 5,8 Milh\u00f5es',contest:3014,date:'2026-12-21'},
   };
   const drawTimes = {virada:'11h00',mega:'21h00',facil:'21h00',quina:'21h00',loteca:'15h45',milionaria:'21h00',timemania:'21h00',dupla:'21h00',dia:'21h00',super:'21h00',mania:'21h00'};
   const prizeFor = game => prizes[game] || referencePrizes[game] || null;
   function drawTime(game, date) {
     if (game === 'virada') return '11h00';
-    if (game === 'loteca') return '15h45';
+    if (game === 'loteca') return '15h00';
     if (!date) return drawTimes[game] || 'consulte o horário oficial';
     return new Date(`${date}T12:00:00Z`).getUTCDay() === 0 ? '11h00' : '21h00';
   }

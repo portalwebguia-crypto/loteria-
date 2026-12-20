@@ -19,7 +19,9 @@ module.exports = endpoint(async (req, res) => {
       const weekday = date && new Date(`${date}T12:00:00Z`).getUTCDay();
       const closeHour = game === 'loteca' ? 14 : weekday === 0 ? 10 : 20;
       const stillOpenToday = date === today && Date.now() < Date.parse(`${date}T${String(closeHour).padStart(2,'0')}:00:00-03:00`);
-      if (date && (date > today || stillOpenToday) && Number.isInteger(contest) && contest > 0 && Number.isFinite(data.valorEstimadoProximoConcurso) && data.valorEstimadoProximoConcurso > 0) prizes[game] = {amount:data.valorEstimadoProximoConcurso, contest, date};
+      const isVirada = game === 'mega' && (contest === 3100 || date === '2027-01-01');
+      const isStaleLoteca = game === 'loteca' && contest === 1290 && date === '2026-12-19';
+      if (!isVirada && !isStaleLoteca && date && (date > today || stillOpenToday) && Number.isInteger(contest) && contest > 0 && Number.isFinite(data.valorEstimadoProximoConcurso) && data.valorEstimadoProximoConcurso > 0) prizes[game] = {amount:data.valorEstimadoProximoConcurso, contest, date};
     } catch (_) { /* uma fonte indisponível não deve impedir as demais */ }
   }));
   if (today <= '2026-12-31') prizes.virada = {amount:1000000000, contest:3100, date:'2027-01-01'};
