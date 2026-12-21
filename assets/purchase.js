@@ -117,7 +117,7 @@
   }
   const routes = {virada:'mega-virada', mega:'mega-sena', facil:'lotofacil', quina:'quina', loteca:'loteca', milionaria:'mais-milionaria', dupla:'dupla-sena', timemania:'timemania', dia:'dia-de-sorte', super:'super-sete'};
   const requested = new URLSearchParams(location.search).get('modalidade');
-  select.value = Object.hasOwn(routes, requested) ? requested : '';
+  select.value = requested === null ? 'virada' : Object.hasOwn(routes, requested) ? requested : requested === '' ? '' : 'virada';
   function update() {
     const name = select.value ? select.selectedOptions[0].textContent : 'Todos os bolões';
     document.querySelector('.pool-hero .hero-copy h1').textContent = ['quina','loteca','dupla','dia','super'].includes(select.value) ? 'Aposte nos Bolões CAIXA' : select.value ? `Bolões de ${name}` : 'Conheça os Bolões CAIXA';
