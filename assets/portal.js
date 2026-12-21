@@ -33,7 +33,6 @@
   };
   const products = [
     ...(window.homeProductReference ? [{id:'virada',name:'Mega da Virada',route:'virada'}] : []),
-    games.find(game => game.id === 'mega'),
     games.find(game => game.id === 'facil'),
     games.find(game => game.id === 'quina'),
     games.find(game => game.id === 'milionaria'),
