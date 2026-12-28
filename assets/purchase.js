@@ -22,17 +22,17 @@
   const referencePrizes = {
     virada:{amount:1000000000,label:'R$ 1 Bilhão',contest:3100,date:'2027-01-01'},
     mega:{amount:0,label:'',contest:3101,date:'2026-12-24'},
-    facil:{amount:6000000,label:'R$ 6 Milh\u00f5es',contest:3860,date:'2026-12-21'},
-    quina:{amount:2200000,label:'R$ 2,2 Milh\u00f5es',contest:7192,date:'2026-12-21'},
-    loteca:{amount:3500000,label:'R$ 3,5 Milh\u00f5es',contest:1291,date:'2027-01-09'},
-    milionaria:{amount:129000000,label:'R$ 129 Milh\u00f5es',contest:418,date:'2026-12-23'},
-    timemania:{amount:600000,label:'R$ 600 Mil',contest:2484,date:'2026-12-22'},
-    dupla:{amount:670000,label:'R$ 670 Mil',contest:3047,date:'2026-12-21'},
-    dia:{amount:900000,label:'R$ 900 Mil',contest:1378,date:'2026-12-21'},
-    super:{amount:1750000,label:'R$ 1,75 Milh\u00e3o',contest:937,date:'2026-12-21'},
-    mania:{amount:5800000,label:'R$ 5,8 Milh\u00f5es',contest:3014,date:'2026-12-21'},
+    facil:{amount:2000000,label:'R$ 2 Milh\u00f5es',contest:3865,date:'2026-12-28'},
+    quina:{amount:7500000,label:'R$ 7,5 Milh\u00f5es',contest:7197,date:'2026-12-28'},
+    loteca:{amount:3500000,label:'R$ 3,5 Milh\u00f5es',contest:1292,date:'2027-01-09'},
+    milionaria:{amount:131000000,label:'R$ 131 Milh\u00f5es',contest:420,date:'2026-12-30'},
+    timemania:{amount:1500000,label:'R$ 1,5 Milh\u00e3o',contest:2487,date:'2026-12-29'},
+    dupla:{amount:1100000,label:'R$ 1,1 Milh\u00e3o',contest:3049,date:'2026-12-28'},
+    dia:{amount:2400000,label:'R$ 2,4 Milh\u00f5es',contest:1383,date:'2026-12-28'},
+    super:{amount:2000000,label:'R$ 2 Milh\u00f5es',contest:939,date:'2026-12-28'},
+    mania:{amount:8000000,label:'R$ 8 Milh\u00f5es',contest:3016,date:'2026-12-28'},
   };
-  const drawTimes = {virada:'11h00',mega:'21h00',facil:'21h00',quina:'21h00',loteca:'15h45',milionaria:'21h00',timemania:'21h00',dupla:'21h00',dia:'21h00',super:'21h00',mania:'21h00'};
+  const drawTimes = {virada:'11h00',mega:'21h00',facil:'21h00',quina:'21h00',loteca:'15h00',milionaria:'21h00',timemania:'21h00',dupla:'21h00',dia:'21h00',super:'21h00',mania:'21h00'};
   const prizeFor = game => prizes[game] || referencePrizes[game] || null;
   function drawTime(game, date) {
     if (game === 'virada') return '11h00';

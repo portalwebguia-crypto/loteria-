@@ -85,7 +85,7 @@
         const contest = document.createElement('span');
         const contestLabel = document.createElement('strong');
         contestLabel.textContent = 'Concurso: ';
-        const first = item.contest || {mega:3101,facil:3860,quina:7192,milionaria:418,mania:3014,dupla:3047,super:937,dia:1378,timemania:2484}[item.game];
+        const first = item.contest || {mega:3101,facil:3865,quina:7197,milionaria:420,mania:3016,dupla:3049,super:939,dia:1383,timemania:2487}[item.game];
         contest.append(contestLabel, `${first}${item.repeats > 1 ? ' a ' + (first - 1 + item.repeats) : ''}`);
         details.append(contest, document.createElement('br'));
       }

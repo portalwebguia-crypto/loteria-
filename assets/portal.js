@@ -21,15 +21,15 @@
   const generatedStorageKey = 'portal-demo-generated-games-v1';
   const exampleDraws = {
     mega: {"color":"#00a94f","header":"#00a94f","amount":"88.000.000,00","short":"88 Milhões","contest":"3093","day":"Terça-Feira","date":"01/12/2026","price":"6,00","time":"21h00"},
-    facil: {"color":"#92278f","amount":"2.000.000,00","short":"2 Milhões","contest":"3843","day":"Terça-Feira","date":"01/12/2026","time":"21h00","price":"3,50"},
-    quina: {"color":"#32318e","amount":"1.300.000,00","short":"1,3 Milhão","contest":"7175","day":"Terça-Feira","date":"01/12/2026","time":"21h00","price":"3,00"},
-    milionaria: {"color":"#2b327d","amount":"120.000.000,00","short":"120 Milhões","contest":"412","day":"Quarta-Feira","date":"02/12/2026","price":"6,00"},
-    mania: {"color":"#ed7900","amount":"5.000.000,00","short":"5 Milhões","contest":"3006","day":"Quarta-Feira","date":"02/12/2026","price":"3,00","pool":false,"time":"21h00"},
-    timemania: {"color":"#00863d","header":"#fff200","button":"#fff200","amount":"32.000.000,00","short":"32 Milhões","contest":"2475","day":"Terça-Feira","date":"01/12/2026","price":"3,50","time":"21h00"},
-    dupla: {"color":"#af2942","amount":"17.000.000,00","short":"17 Milhões","contest":"3039","day":"Quarta-Feira","date":"02/12/2026","price":"3,00","time":"21h00"},
-    loteca: {"color":"#fa1829","amount":"2.500.000,00","short":"2,5 Milhões","contest":"1286","day":"Quarta-Feira","date":"02/12/2026","time":"14h00","label":"Apuração","price":"4,00","pool":false},
-    dia: {"color":"#ad9718","header":"#e8c41e","amount":"900.000,00","short":"900 Mil","contest":"1361","day":"Terça-Feira","date":"01/12/2026","price":"2,50","time":"21h00"},
-    super: {"color":"#00863d","header":"#bddb29","button":"#85a332","amount":"900.000,00","short":"900 Mil","contest":"929","day":"Quarta-Feira","date":"02/12/2026","price":"3,00","time":"21h00"}
+    facil: {"color":"#92278f","amount":"2.000.000,00","short":"2 Milhões","contest":"3865","day":"Segunda-Feira","date":"28/12/2026","time":"21h00","price":"3,50"},
+    quina: {"color":"#32318e","amount":"7.500.000,00","short":"7,5 Milhões","contest":"7197","day":"Segunda-Feira","date":"28/12/2026","time":"21h00","price":"3,00"},
+    milionaria: {"color":"#2b327d","amount":"131.000.000,00","short":"131 Milhões","contest":"420","day":"Quarta-Feira","date":"30/12/2026","price":"6,00","time":"21h00"},
+    mania: {"color":"#ed7900","amount":"8.000.000,00","short":"8 Milhões","contest":"3016","day":"Segunda-Feira","date":"28/12/2026","price":"3,00","pool":false,"time":"21h00"},
+    timemania: {"color":"#00863d","header":"#fff200","button":"#fff200","amount":"1.500.000,00","short":"1,5 Milhão","contest":"2487","day":"Terça-Feira","date":"29/12/2026","price":"3,50","time":"21h00"},
+    dupla: {"color":"#af2942","amount":"1.100.000,00","short":"1,1 Milhão","contest":"3049","day":"Segunda-Feira","date":"28/12/2026","price":"3,00","time":"21h00"},
+    loteca: {"color":"#fa1829","amount":"3.500.000,00","short":"3,5 Milhões","contest":"1292","day":"Sábado","date":"09/01/2027","time":"15h00","label":"Apuração","price":"4,00","pool":false},
+    dia: {"color":"#ad9718","header":"#e8c41e","amount":"2.400.000,00","short":"2,4 Milhões","contest":"1383","day":"Segunda-Feira","date":"28/12/2026","price":"2,50","time":"21h00"},
+    super: {"color":"#00863d","header":"#bddb29","button":"#85a332","amount":"2.000.000,00","short":"2 Milhões","contest":"939","day":"Segunda-Feira","date":"28/12/2026","price":"3,00","time":"21h00"}
   };
   const products = [
     ...(window.homeProductReference ? [{id:'virada',name:'Mega da Virada',route:'virada'}] : []),

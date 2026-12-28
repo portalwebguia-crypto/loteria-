@@ -12,7 +12,7 @@
     {
       name: 'Fezinha do Mês', price: '392,50',
       description: 'Quer sorte o mês inteiro? Pacote de apostas teimosinhas de todas as modalidades disponíveis, exceto Timemania e Loteca.',
-      tiles: [tile('quina','Quina','7175'),tile('mega','Mega-Sena','3093 a 3101'),tile('facil','Lotofácil','3843 a 3860'),tile('milionaria','+Milionária','412 a 414'),tile('mania','Lotomania','3006 a 3014'),tile('dupla','Dupla Sena','3039 a 3047'),tile('dia','Dia de Sorte','1361 a 1378'),tile('super','Super Sete','929 a 937')]
+      tiles: [tile('quina','Quina','7197'),tile('mega','Mega-Sena','3093 a 3101'),tile('facil','Lotofácil','3865'),tile('milionaria','+Milionária','420'),tile('mania','Lotomania','3016'),tile('dupla','Dupla Sena','3049'),tile('dia','Dia de Sorte','1383'),tile('super','Super Sete','939')]
     },
     {
       name: 'Sorte de Hoje', price: '21,50',

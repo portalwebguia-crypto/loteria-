@@ -14,7 +14,7 @@
     const thead=document.createElement('thead'),header=document.createElement('tr');
     ['Modalidade','Detalhar apostas','Concurso','Valor da Cota','Tempo de Reserva da Cota','Excluir'].forEach(title=>{const cell=document.createElement('th');cell.scope='col';cell.textContent=title;header.append(cell);});thead.append(header);table.append(thead);
     const body=document.createElement('tbody');
-    const contests={virada:'3100',mega:'3101',facil:'3860',quina:'7192',loteca:'1291',milionaria:'418',dupla:'3047',timemania:'2484',dia:'1378',super:'937',mania:'3014'};
+    const contests={virada:'3100',mega:'3101',facil:'3865',quina:'7197',loteca:'1292',milionaria:'420',dupla:'3049',timemania:'2487',dia:'1383',super:'939',mania:'3016'};
     let detailDialog=document.getElementById('pool-bet-details-dialog');
     if(!detailDialog){detailDialog=document.createElement('dialog');detailDialog.id='pool-bet-details-dialog';detailDialog.className='pool-bet-details-dialog';document.body.append(detailDialog);}
     items.forEach((item,index)=>{
