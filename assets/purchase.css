@@ -108,6 +108,20 @@
 .pool-stock-warning{margin:8px 0;padding:9px 12px;border:1px solid #f0c36d;border-radius:6px;background:#fff8e8;color:#8b5a00;font-size:13px;font-weight:700;text-align:center}.pool-stock-warning[hidden]{display:none!important}
 .modality-chip[data-pool-game="quina"],.modality-chip[data-pool-game="quina"].is-active:not([data-pool-game=""]){background:#faf7fb;color:#32318e;text-shadow:none}.modality-chip[data-pool-game="quina"] .modality-count{background:#32318e;color:#fff}.modality-chip[data-pool-game="loteca"],.modality-chip[data-pool-game="loteca"].is-active:not([data-pool-game=""]){background:#faf7fb;color:#ef182b;text-shadow:none;font-weight:700}.modality-chip[data-pool-game="loteca"] .modality-clover{background:#faf7fb;border:0;box-shadow:none}.modality-chip[data-pool-game="loteca"] .modality-clover svg{fill:#ef182b}.modality-chip[data-pool-game="loteca"] .modality-count{background:#ef182b;color:#fff}.pool-hero.show-friday .friday-art{display:none!important}
 
+/* Keep the single Mega da Virada modality centered. */
+.pool-modalities .pool-tabs{text-align:center}
+.pool-modalities .pool-tabs span{min-width:276px;justify-content:center}
+.pool-modalities h2{text-align:center}
+.pool-modalities .modality-carousel{justify-content:center}
+.pool-modalities .modality-scroll{justify-content:center}
+.pool-modalities .modality-chip:only-child{flex:0 0 145px}
+@media(max-width:720px){
+  .pool-modalities .pool-tabs span{min-width:0}
+  .pool-modalities h2{text-align:center}
+  .pool-modalities .modality-scroll{justify-content:center}
+  .pool-modalities .modality-chip:only-child{flex-basis:125px}
+}
+
 /* Quina hero follows the supplied CAIXA bolões reference. */
 .site-banner{display:block}
 .pool-hero.show-friday{background:radial-gradient(circle at 90% 30%,#147bad22 0 2px,transparent 3px) 0 0/18px 18px,repeating-radial-gradient(ellipse at 2% -25%,transparent 0 25px,#ffffff0b 27px 30px,transparent 32px 52px),linear-gradient(110deg,#00877f 0%,#087e91 48%,#075c96 100%)}
