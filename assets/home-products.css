@@ -107,6 +107,8 @@
 .home-refresh .game-cards .product-card:nth-child(n) .product-clover{display:block;position:absolute;left:12px;top:50%;transform:translateY(-50%);width:40px;height:40px;background:url('product-header-clover.svg') no-repeat center/contain}
 .home-refresh .game-cards .product-card:nth-child(n) .product-clover i{display:none}
 .home-refresh .game-cards .product-timemania:nth-child(n) .product-header,.home-refresh .game-cards .product-super:nth-child(n) .product-header{color:#00863d}
+
+.home-refresh #game-cards>.product-card:not(.product-virada){display:none}
 .home-refresh .game-cards .product-dia:nth-child(n) .product-header{color:#8b760a}
 @media(max-width:600px){
   .home-refresh .game-cards .product-card.product-quina .product-header{height:65px;min-height:65px;padding-left:88px}
