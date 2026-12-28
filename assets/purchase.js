@@ -197,7 +197,10 @@
         else { footer.textContent = 'Consulte o prêmio'; footer.title = 'Estimativa indisponível no momento.'; }
       }
     });
-    const visible = pools.filter(pool => !select.value || pool.game === select.value);
+    const visible = pools
+      .filter(pool => !select.value || pool.game === select.value)
+      .slice()
+      .sort((a, b) => Number(a.price) - Number(b.price));
     featured.replaceChildren();
     if (!visible.length) {
       const empty = document.createElement('p');
