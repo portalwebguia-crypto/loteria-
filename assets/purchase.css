@@ -122,6 +122,26 @@
   .pool-modalities .modality-chip:only-child{flex-basis:125px}
 }
 
+/* Center both the tab label and the name inside the only Mega da Virada card. */
+.pool-modalities .pool-tabs{display:flex!important;justify-content:center!important;width:100%}
+.pool-modalities .pool-tabs span{text-align:center!important}
+.pool-modalities .modality-carousel{width:100%}
+.pool-modalities .modality-scroll{display:flex!important;justify-content:center!important;width:100%}
+.pool-modalities .modality-chip[data-pool-game="virada"]{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  padding:35px 8px 38px!important
+}
+.pool-modalities .modality-chip[data-pool-game="virada"] .modality-clover{left:50%!important;right:auto!important;transform:translateX(-50%)}
+@media(max-width:720px){
+  .pool-modalities .modality-carousel{padding-left:0!important;padding-right:0!important}
+  .pool-modalities .modality-scroll{justify-content:center!important;padding-left:0!important;padding-right:0!important}
+  .pool-modalities .modality-chip[data-pool-game="virada"]{margin-left:auto!important;margin-right:auto!important}
+}
+
 /* Quina hero follows the supplied CAIXA bolões reference. */
 .site-banner{display:block}
 .pool-hero.show-friday{background:radial-gradient(circle at 90% 30%,#147bad22 0 2px,transparent 3px) 0 0/18px 18px,repeating-radial-gradient(ellipse at 2% -25%,transparent 0 25px,#ffffff0b 27px 30px,transparent 32px 52px),linear-gradient(110deg,#00877f 0%,#087e91 48%,#075c96 100%)}
