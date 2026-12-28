@@ -31,18 +31,9 @@
     dia: {"color":"#ad9718","header":"#e8c41e","amount":"2.400.000,00","short":"2,4 Milhões","contest":"1383","day":"Segunda-Feira","date":"28/12/2026","price":"2,50","time":"21h00"},
     super: {"color":"#00863d","header":"#bddb29","button":"#85a332","amount":"2.000.000,00","short":"2 Milhões","contest":"939","day":"Segunda-Feira","date":"28/12/2026","price":"3,00","time":"21h00"}
   };
-  const products = [
-    ...(window.homeProductReference ? [{id:'virada',name:'Mega da Virada',route:'virada'}] : []),
-    games.find(game => game.id === 'facil'),
-    games.find(game => game.id === 'quina'),
-    games.find(game => game.id === 'milionaria'),
-    games.find(game => game.id === 'mania'),
-    games.find(game => game.id === 'timemania'),
-    games.find(game => game.id === 'dupla'),
-    games.find(game => game.id === 'loteca'),
-    games.find(game => game.id === 'dia'),
-    games.find(game => game.id === 'super')
-  ];
+  const products = window.homeProductReference
+    ? [{id:'virada',name:'Mega da Virada',route:'virada'}]
+    : [];
   let cart = [];
   let activeGame = games[0];
   let selection = new Set();
