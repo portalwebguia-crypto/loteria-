@@ -115,9 +115,9 @@
     updateTimers(); poolCartTimer = setInterval(updateTimers, 1000);
     close.focus({preventScroll:true});
   }
-  const routes = {virada:'mega-virada', mega:'mega-sena', facil:'lotofacil', quina:'quina', loteca:'loteca', milionaria:'mais-milionaria', dupla:'dupla-sena', timemania:'timemania', dia:'dia-de-sorte', super:'super-sete'};
+  const routes = {virada:'mega-virada'};
   const requested = new URLSearchParams(location.search).get('modalidade');
-  select.value = requested === null ? 'virada' : Object.hasOwn(routes, requested) ? requested : requested === '' ? '' : 'virada';
+  select.value = requested === 'virada' ? 'virada' : 'virada';
   function update() {
     const name = select.value ? select.selectedOptions[0].textContent : 'Todos os bolões';
     document.querySelector('.pool-hero .hero-copy h1').textContent = ['quina','loteca','dupla','dia','super'].includes(select.value) ? 'Aposte nos Bolões CAIXA' : select.value ? `Bolões de ${name}` : 'Conheça os Bolões CAIXA';
@@ -302,7 +302,7 @@
     if (!filters.hidden) select.focus();
   });
   function chooseGame(value) {
-    select.value = Object.hasOwn(routes, value) ? value : '';
+    select.value = value === 'virada' ? 'virada' : 'virada';
     const url = new URL(location.href);
     if (select.value) url.searchParams.set('modalidade', select.value);
     else url.searchParams.delete('modalidade');
